@@ -504,11 +504,20 @@ h2 {
 }
 .fmt-card.active.is-ok { border-left-color: var(--ok); }
 .fmt-card.active.is-warn { border-left-color: var(--warn); }
+.quadrant-layout > *,
+.sec-grid-head > *,
+.archive-split > *,
+.studio-stage > *,
+.pnl-layout > *,
+.margin-row > * {
+  min-width: 0;
+}
 .fmt-card-top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 6px 10px;
   margin-bottom: 6px;
 }
 .fmt-title {
@@ -1597,6 +1606,29 @@ h2 {
   font-variant-numeric: lining-nums tabular-nums;
 }
 .margin-pct.ok { color: var(--ok); }
+.margin-legend {
+  display: none;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 12px;
+  line-height: 1.38;
+  color: var(--ink-soft);
+}
+.margin-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.margin-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.margin-legend-dot.payout { background: #dcd6c9; border: 1px solid #bfb8a8; }
+.margin-legend-dot.agency { background: var(--ink); }
+.margin-legend-dot.prod { background: #c8d8cf; border: 1px solid #9dbca9; }
+.margin-legend-dot.owned { background: var(--ok); }
 
 /* Cases Grid */
 .cases-grid {
@@ -1925,15 +1957,22 @@ footer {
 }
 @media (max-width: 760px) {
   .nav a:not(.nav-contact) { display: none; }
-  .masthead-inner { gap: 12px; overflow: visible; }
+  .masthead-inner { gap: 10px; overflow: hidden; }
+  .doc-id { flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .nav { flex-shrink: 0; }
+  .margin-viz { padding: 18px 16px; }
+  .margin-track { height: 14px; }
+  .margin-seg { font-size: 0; padding: 0; }
+  .margin-legend { display: flex; }
   .pipeline-svg { display: none; }
   .pipeline-svg-mobile { display: block; }
   .pipeline-card { padding: 18px 16px; }
 }
 @media (max-width: 600px) {
   .wrap { padding: 0 18px; }
+  .doc-id-sub { display: none; }
+  .nav .nav-contact { padding: 4px 10px; font-size: 12px; }
   .fmt-bars { grid-template-columns: 1fr; gap: 8px; }
-  .m-seg { font-size: 10.5px; padding: 0 7px; overflow: hidden; text-overflow: ellipsis; }
   .hero { padding-top: 44px; padding-bottom: 42px; }
   section { padding: 50px 0; }
   .ledger { grid-template-columns: 1fr; }
@@ -1957,7 +1996,7 @@ footer {
 <header class="masthead">
   <div class="read-progress" id="readProgress" aria-hidden="true"></div>
   <div class="wrap masthead-inner">
-    <a href="#top" class="doc-id">Тимур Копылов · Материалы после созвона</a>
+    <a href="#top" class="doc-id">Тимур Копылов<span class="doc-id-sub"> · Материалы после созвона</span></a>
     <nav class="nav" aria-label="Разделы документа">
       <a href="#formats">Форматы и риски</a>
       <a href="#channels">Сетка и ученики</a>
@@ -2806,6 +2845,10 @@ footer {
               <div class="margin-seg payout bar-fill" style="width:82%">Выплата блогерам ~80–85%</div>
               <div class="margin-seg agency bar-fill" style="width:18%; transition-delay:120ms;">15–20%</div>
             </div>
+            <div class="margin-legend" aria-hidden="true">
+              <span class="margin-legend-item"><i class="margin-legend-dot payout"></i>Выплата блогерам ~80–85%</span>
+              <span class="margin-legend-item"><i class="margin-legend-dot agency"></i>Маржа агентства 15–20%</span>
+            </div>
             <div class="margin-pct">10–20%</div>
           </div>
           <div class="margin-row">
@@ -2813,6 +2856,10 @@ footer {
             <div class="margin-track">
               <div class="margin-seg prod bar-fill" style="width:15%">Продакшен</div>
               <div class="margin-seg owned bar-fill" style="width:85%; transition-delay:140ms;">Чистая маржа на&nbsp;своём инвентаре ~80–90%</div>
+            </div>
+            <div class="margin-legend" aria-hidden="true">
+              <span class="margin-legend-item"><i class="margin-legend-dot prod"></i>Продакшен ~10–20%</span>
+              <span class="margin-legend-item"><i class="margin-legend-dot owned"></i>Чистая маржа на&nbsp;своём инвентаре ~80–90%</span>
             </div>
             <div class="margin-pct ok">~80–90%</div>
           </div>
