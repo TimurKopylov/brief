@@ -145,7 +145,7 @@ a:focus-visible, button:focus-visible {
 .nav {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
 }
 .nav a {
   position: relative;
@@ -1938,6 +1938,18 @@ footer {
   overflow: visible;
 }
 
+/* Header must never be clipped (masthead scrolls horizontally with a hidden scrollbar). */
+@media (max-width: 1240px) { .doc-id-sub { display: none; } }
+@media (max-width: 1040px) { .nav { gap: 14px; } .nav a { font-size: 13px; } }
+@media (max-width: 940px) { .nav a:not(.nav-contact) { display: none; } }
+/* Margin bars: a segment too narrow for its label hides the label and shows the legend. */
+.margin-seg.is-tight { font-size: 0; }
+.margin-row.has-tight .margin-legend { display: flex; }
+@media (min-width: 961px) {
+  .margin-row.has-tight .margin-legend { grid-column: 2; grid-row: 2; }
+  .margin-row.has-tight .margin-lbl { grid-row: 1; }
+  .margin-row.has-tight .margin-pct { grid-column: 3; grid-row: 1; }
+}
 @media (max-width: 960px) {
   .ledger { grid-template-columns: repeat(2, 1fr); }
   .ledger-cell { padding: 18px 16px; border-bottom: 1px solid var(--rule); }
@@ -3384,6 +3396,36 @@ footer {
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
   nodes.forEach(function (n) { n.nodeValue = fixText(n.nodeValue); });
+})();
+</script>
+<script>
+(function () {
+  function fitMarginSegs() {
+    document.querySelectorAll('.margin-row').forEach(function (row) {
+      var tight = false;
+      row.querySelectorAll('.margin-seg').forEach(function (seg) {
+        seg.classList.remove('is-tight');
+        var range = document.createRange();
+        range.selectNodeContents(seg);
+        var textW = range.getBoundingClientRect().width;
+        var cs = getComputedStyle(seg);
+        var avail = seg.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        if (parseFloat(cs.fontSize) > 0 && seg.clientWidth > 0 && textW > avail + 0.5) {
+          seg.classList.add('is-tight');
+          tight = true;
+        }
+      });
+      row.classList.toggle('has-tight', tight);
+    });
+  }
+  var t;
+  function schedule() { clearTimeout(t); t = setTimeout(fitMarginSegs, 120); }
+  window.addEventListener('resize', schedule);
+  window.addEventListener('load', schedule);
+  document.querySelectorAll('.margin-seg').forEach(function (seg) {
+    seg.addEventListener('transitionend', schedule);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
 })();
 </script>
 </body>
