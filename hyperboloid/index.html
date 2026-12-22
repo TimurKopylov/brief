@@ -1,0 +1,1903 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>HYPERBOLOID · AI Underground Scout &amp; Label-Person Radar</title>
+<meta name="description" content="SOTA-архитектура AI-скаута андеграундных музыкальных сцен и «людей-лейблов» для Hyperboloid Ventures / Ambition AI: 39 первоисточников 2026, все регионы мира (включая Африку), 18 живых проверенных примеров в двух режимах радара и план MVP за 21 день.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2309090b'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23ff4d2e' stroke-width='2.5'/%3E%3Ccircle cx='32' cy='32' r='12' fill='none' stroke='%2334e5a2' stroke-width='1.8' stroke-dasharray='4 4'/%3E%3Ccircle cx='32' cy='32' r='3.5' fill='%23ff4d2e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #09090b;
+  --bg-2: #0f0f13;
+  --surface: #131318;
+  --surface-2: #1a1a21;
+  --ink: #f4f4f2;
+  --ink-soft: #b2b2bc;
+  --ink-muted: #787885;
+  --rule: rgba(255, 255, 255, 0.09);
+  --rule-strong: rgba(255, 255, 255, 0.20);
+  --accent: #ff4d2e;
+  --accent-bg: rgba(255, 77, 46, 0.13);
+  --mint: #34e5a2;
+  --mint-bg: rgba(52, 229, 162, 0.12);
+  --amber: #f5b841;
+  --amber-bg: rgba(245, 184, 65, 0.12);
+
+  --display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15.5px;
+  line-height: 1.58;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+::selection { background: var(--accent); color: #09090b; }
+a { color: inherit; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Progress bar */
+.read-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--mint));
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* Header */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(9, 9, 11, 0.86);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
+}
+.topbar-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 58px;
+  padding: 10px 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(255, 77, 46, 0.75);
+  position: relative;
+}
+.brand-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  opacity: 0;
+  animation: radarPulse 2.8s var(--ease) infinite;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.nav a {
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  transition: color 180ms ease;
+}
+.nav a:hover, .nav a.active { color: var(--ink); }
+.nav a.active { color: var(--mint); }
+.nav-cta {
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+  flex-shrink: 0;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+.nav-cta:hover {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+/* Sections */
+section {
+  padding: 72px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.sec-alt { background: var(--bg-2); }
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 12px;
+  display: inline-block;
+}
+.eyebrow.mint { color: var(--mint); }
+
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+h1 {
+  font-size: clamp(32px, 5vw, 56px);
+  max-width: 18ch;
+  margin-bottom: 18px;
+}
+h2 {
+  font-size: clamp(25px, 3.4vw, 38px);
+  margin-bottom: 12px;
+}
+h3 {
+  font-size: clamp(18px, 2vw, 21px);
+  line-height: 1.24;
+}
+.lead {
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 64ch;
+}
+
+/* Hero with subtle technical grid & studio ambient glow */
+.hero {
+  position: relative;
+  padding: 56px 0 64px;
+  background-image:
+    radial-gradient(680px 360px at 14% 12%, rgba(255, 77, 46, 0.10), transparent 70%),
+    radial-gradient(560px 320px at 88% 20%, rgba(52, 229, 162, 0.08), transparent 72%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-bottom: 20px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+  gap: 32px;
+  align-items: start;
+}
+.hero-card {
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: 14px;
+  padding: 22px;
+}
+.hero-card-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+.kpi-stack { display: grid; gap: 14px; }
+.kpi-row { padding-top: 12px; border-top: 1px solid var(--rule); }
+.kpi-row:first-child { padding-top: 0; border-top: 0; }
+.kpi-num {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.kpi-num.accent { color: var(--accent); }
+.kpi-num.mint { color: var(--mint); }
+.kpi-desc { font-size: 13.5px; color: var(--ink-soft); margin-top: 4px; }
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.btn-solid, .btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 180ms var(--ease), background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+.btn-solid {
+  background: var(--accent);
+  color: #09090b;
+  font-weight: 600;
+}
+.btn-solid:hover { background: #ff6a4f; transform: translateY(-1px); }
+.btn-ghost {
+  background: var(--surface);
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+.btn-ghost:hover { border-color: var(--ink); background: var(--surface-2); }
+
+/* SVG Diagram Box */
+.diagram-box {
+  margin-top: 32px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 22px;
+}
+.diagram-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.diagram-title {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+.diagram-sub {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+.svg-wrap {
+  width: 100%;
+  overflow: hidden;
+}
+.svg-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Cards & Grids */
+.card, .trap-card, .step-card, .layer-row > *, .region-panel > * {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.sota-grid, .traps-grid, .mvp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 26px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 20px;
+  transition: transform 240ms var(--ease), border-color 220ms ease, box-shadow 240ms var(--ease);
+}
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--rule-strong);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+}
+.card.highlight {
+  background: linear-gradient(180deg, rgba(255, 77, 46, 0.10), rgba(19, 19, 24, 0.98));
+  border-color: rgba(255, 77, 46, 0.45);
+}
+.card.highlight:hover {
+  border-color: rgba(255, 77, 46, 0.72);
+  box-shadow: 0 14px 32px rgba(255, 77, 46, 0.14);
+}
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.card-name {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 16.5px;
+}
+.pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--ink-soft);
+}
+.pill.mint { background: var(--mint-bg); color: var(--mint); }
+.pill.accent { background: var(--accent-bg); color: var(--accent); }
+.pill.amber { background: var(--amber-bg); color: var(--amber); }
+.card p { font-size: 14px; color: var(--ink-soft); margin-top: 6px; }
+
+/* Interactive Weekly Radar Preview (moved high for instant WOW) */
+.radar-shell {
+  margin-top: 26px;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: 16px;
+  padding: 22px;
+}
+.radar-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.mode-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--rule-strong);
+}
+.mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 13px;
+  border-radius: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, transform 140ms var(--ease);
+}
+.mode-btn:hover { color: var(--ink); }
+.mode-btn:active { transform: scale(0.97); }
+.mode-btn.active {
+  background: var(--accent);
+  color: #09090b;
+  font-weight: 600;
+}
+.mode-btn.active.global-mode {
+  background: var(--mint);
+  color: #09090b;
+}
+.mode-hint {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+.radar-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.radar-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.radar-tab {
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 7px 13px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+.radar-tab:hover { color: var(--ink); border-color: var(--ink); }
+.radar-tab:active { transform: scale(0.97); }
+.radar-tab.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #09090b;
+  font-weight: 600;
+}
+.radar-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--mint);
+}
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 8px rgba(52, 229, 162, 0.8);
+  animation: liveBlink 1.8s ease-in-out infinite;
+  flex-shrink: 0;
+}
+.radar-items {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+.radar-item {
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  transition: border-color 200ms ease, transform 200ms var(--ease), background 200ms ease;
+  animation: cardIn 320ms var(--ease) both;
+}
+.radar-item:nth-child(2) { animation-delay: 55ms; }
+.radar-item:nth-child(3) { animation-delay: 110ms; }
+.radar-item:hover {
+  border-color: var(--rule-strong);
+  background: #1f1f28;
+}
+.radar-item-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.radar-item-title {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 16.5px;
+  color: var(--ink);
+}
+.radar-link {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--mint);
+  text-decoration: none;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: var(--mint-bg);
+  border: 1px solid rgba(52, 229, 162, 0.28);
+  transition: background 150ms ease, color 150ms ease;
+}
+.radar-link:hover {
+  background: var(--mint);
+  color: #09090b;
+}
+.radar-item-meta {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-top: 5px;
+}
+.radar-item-why {
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-top: 7px;
+}
+.vote-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.vote-btn {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+.vote-btn:hover { border-color: var(--ink); color: var(--ink); }
+.vote-btn.chosen {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: #09090b;
+  font-weight: 600;
+}
+.vote-btn.chosen.miss {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.radar-log {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--mint-bg);
+  border: 1px solid rgba(52, 229, 162, 0.25);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--mint);
+}
+
+/* Regional Matrix */
+.region-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 18px;
+}
+.tab-btn {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 8px 15px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+.tab-btn:hover { color: var(--ink); border-color: var(--ink); }
+.tab-btn.active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+  font-weight: 600;
+}
+.region-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 22px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  padding: 24px;
+}
+.region-list {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.region-list li {
+  padding-left: 16px;
+  position: relative;
+  font-size: 14.2px;
+  color: var(--ink-soft);
+}
+.region-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.region-list strong { color: var(--ink); font-weight: 600; }
+.region-side { display: grid; gap: 12px; align-content: start; }
+.region-box {
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.region-box-lbl {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 5px;
+}
+.region-box-val { font-size: 13.8px; color: var(--ink); }
+
+/* Formula bar */
+.formula-bar {
+  margin-top: 20px;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: 14px;
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 20px;
+  align-items: center;
+}
+.formula-code {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.formula-code span { color: var(--accent); font-weight: 600; }
+.proof-pills { display: grid; gap: 8px; font-size: 13.5px; color: var(--ink-soft); }
+.proof-pills strong { color: var(--mint); }
+
+/* Layers */
+.layers-grid { display: grid; gap: 10px; margin-top: 26px; }
+.layer-row {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr) 235px;
+  gap: 16px;
+  align-items: start;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 16px 18px;
+  transition: border-color 200ms ease, transform 220ms var(--ease);
+}
+.layer-row:hover {
+  border-color: var(--rule-strong);
+  transform: translateY(-1px);
+}
+.layer-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.layer-title { font-family: var(--display); font-weight: 600; font-size: 15.5px; margin-bottom: 4px; }
+.layer-desc { font-size: 13.8px; color: var(--ink-soft); }
+.layer-tools {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  background: var(--surface-2);
+  border: 1px solid var(--rule);
+  padding: 9px 11px;
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+/* 3 Traps */
+.trap-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 2.5px solid var(--accent);
+  border-radius: 12px;
+  padding: 20px;
+  transition: transform 240ms var(--ease), border-color 200ms ease, box-shadow 240ms var(--ease);
+}
+.trap-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.30);
+}
+.trap-card.safe { border-top-color: var(--mint); }
+.trap-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.trap-card.safe .trap-kicker { color: var(--mint); }
+.trap-card h3 { margin-bottom: 9px; }
+.trap-card p { font-size: 13.8px; color: var(--ink-soft); }
+.trap-fix {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  font-size: 13.2px;
+  color: var(--mint);
+}
+
+/* Budget */
+.budget-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+.budget-list { display: grid; gap: 10px; margin-top: 12px; }
+.budget-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13.8px;
+  color: var(--ink-soft);
+}
+.budget-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.budget-val {
+  font-family: var(--mono);
+  color: var(--ink);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.sources-list {
+  margin-top: 16px;
+  display: grid;
+  gap: 6px;
+  font-size: 12.8px;
+  color: var(--ink-muted);
+}
+.sources-list a { color: var(--ink-soft); }
+
+footer {
+  padding: 34px 0 46px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.footer-in {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Studio music-tech motion & scroll reveals */
+@keyframes radarPulse {
+  0% { transform: scale(0.8); opacity: 0.75; }
+  70% { transform: scale(2.15); opacity: 0; }
+  100% { transform: scale(2.15); opacity: 0; }
+}
+@keyframes liveBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.84); }
+}
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes signalFlow {
+  from { stroke-dashoffset: 36; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes zoneDash {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -40; }
+}
+@keyframes logFlash {
+  0% { background: rgba(52, 229, 162, 0.28); }
+  100% { background: var(--mint-bg); }
+}
+.svg-flow {
+  stroke-dasharray: 6 6;
+  animation: signalFlow 1.9s linear infinite;
+}
+.svg-flow-hot {
+  stroke-dasharray: 7 5;
+  animation: signalFlow 1.35s linear infinite;
+}
+.svg-zone-dash {
+  animation: zoneDash 4.2s linear infinite;
+}
+.svg-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radarPulse 2.6s var(--ease) infinite;
+}
+.svg-ping.d2 { animation-delay: 0.7s; }
+.svg-ping.d3 { animation-delay: 1.4s; }
+.region-panel.is-switching {
+  animation: cardIn 260ms var(--ease) both;
+}
+.radar-log.flash {
+  animation: logFlash 500ms var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-dot::after,
+  .live-dot,
+  .svg-flow,
+  .svg-flow-hot,
+  .svg-zone-dash,
+  .svg-ping,
+  .radar-item,
+  .region-panel.is-switching,
+  .radar-log.flash {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .hero-grid,
+  .region-panel,
+  .formula-bar,
+  .budget-grid {
+    grid-template-columns: 1fr;
+  }
+  .sota-grid,
+  .traps-grid,
+  .mvp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .layer-row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+@media (max-width: 680px) {
+  .wrap { padding: 0 16px; }
+  section { padding: 48px 0; }
+  .hero { padding: 36px 0 44px; }
+  .topbar-in { gap: 8px; }
+  .brand { font-size: 12.5px; gap: 7px; }
+  .nav-cta { font-size: 11px; padding: 5px 9px; }
+  .nav { display: none; }
+  .sota-grid,
+  .traps-grid,
+  .mvp-grid {
+    grid-template-columns: 1fr;
+  }
+  .region-panel,
+  .radar-shell,
+  .diagram-box {
+    padding: 16px;
+  }
+  .radar-item {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+<div class="read-progress" id="readProgress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a href="#top" class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Hyperboloid · AI Scout</span>
+    </a>
+    <nav class="nav" aria-label="Разделы концепта">
+      <a href="#radar">Живой радар</a>
+      <a href="#sota">Рынок 2026</a>
+      <a href="#regions">Регионы</a>
+      <a href="#label-person">Люди-лейблы</a>
+      <a href="#stack">Стек и ловушки</a>
+      <a href="#mvp">MVP · 21 день</a>
+    </nav>
+    <a href="https://t.me/timurkopylov" target="_blank" rel="noopener" class="nav-cta">@timurkopylov</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-meta">
+        <span>Концепт для Дмитрия Гарина</span>
+        <span>·</span>
+        <span>Hyperboloid Ventures / Ambition AI</span>
+        <span>·</span>
+        <span>SOTA-ресёрч: 39 первоисточников (дек 2026)</span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">AI Underground Scouting &amp; Taste-Maker Graph</span>
+          <h1>AI-скаут андеграунда и «людей-лейблов» по всему миру</h1>
+          <p class="lead">
+            Инструмент для «терпеливого капитала» Hyperboloid: находит зарождающиеся сцены за 6–18 месяцев до Spotify и выявляет локальных кураторов-«людей-лейблов» по всему миру — от Москвы и Лондона до Найроби, Лагоса и Мехико.
+          </p>
+          <div class="hero-actions">
+            <a href="#radar" class="btn-solid">18 живых находок · 2 режима ↓</a>
+            <a href="#mvp" class="btn-ghost">План MVP · $70–220/мес</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Ключевые цифры SOTA-исследования">
+          <div class="hero-card-title">Факты SOTA-ресёрча (2026)</div>
+          <div class="kpi-stack">
+            <div class="kpi-row">
+              <div class="kpi-num accent">4 из 1 121</div>
+              <div class="kpi-desc">Только 0,5% music-tech компаний (OMD2, июнь 2026) — выделенные A&amp;R-платформы. SaaS для поиска «людей-лейблов» нет.</div>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi-num mint">+50% precision</div>
+              <div class="kpi-desc">Граф социального влияния (Nature Scientific Reports, 300 млн прослушиваний) поднимает точность прогноза с 0,14 до 0,21.</div>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi-num">$70–220 / мес</div>
+              <div class="kpi-desc">Инфраструктура MVP поверх готовых MCP-серверов, региональных сборщиков и коммерчески чистых аудио-моделей.</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- SVG DIAGRAM 1: ENTRY WINDOW TIMELINE -->
+      <div class="diagram-box">
+        <div class="diagram-head">
+          <div class="diagram-title">Окно входа: где ловит Hyperboloid AI Scout vs классический A&amp;R</div>
+          <div class="diagram-sub">Временная ось жизни андеграундной сцены (месяцы до чартов)</div>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 960 195" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема окна входа за 6–18 месяцев до Spotify">
+            <!-- Grid lines -->
+            <line x1="20" y1="108" x2="940" y2="108" stroke="rgba(255,255,255,0.18)" stroke-width="2"/>
+            <!-- Highlight zone: Hyperboloid AI Scout -->
+            <rect class="svg-zone-dash" x="30" y="24" width="490" height="148" rx="10" fill="rgba(52,229,162,0.06)" stroke="rgba(52,229,162,0.45)" stroke-dasharray="5 5"/>
+            <text x="48" y="48" fill="#34e5a2" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">ЗОНА HYPERBOLOID AI SCOUT (Т-18 → Т-6 МЕС.)</text>
+            <text x="48" y="66" fill="#b2b2bc" font-family="IBM Plex Sans, sans-serif" font-size="12">Низкая цена входа · Pre-DSP демки · Локальные кураторы · «Люди-лейблы»</text>
+
+            <!-- Late zone: Chartmetric / AIDAR / Majors -->
+            <rect x="545" y="24" width="385" height="148" rx="10" fill="rgba(255,77,46,0.06)" stroke="rgba(255,77,46,0.4)"/>
+            <text x="563" y="48" fill="#ff4d2e" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">ЗОНА CHARTMETRIC / AIDAR / МЕЙДЖОРОВ</text>
+            <text x="563" y="66" fill="#b2b2bc" font-family="IBM Plex Sans, sans-serif" font-size="12">Артист уже в Spotify и чартах · Конкуренция и высокий чек</text>
+
+            <!-- Milestones -->
+            <circle class="svg-ping" cx="95" cy="108" r="9" fill="none" stroke="#34e5a2" stroke-width="1.5"/>
+            <circle cx="95" cy="108" r="7" fill="#34e5a2"/>
+            <text x="95" y="134" text-anchor="middle" fill="#f4f4f2" font-family="IBM Plex Mono, monospace" font-size="11.5">Т-18 мес.</text>
+            <text x="95" y="152" text-anchor="middle" fill="#787885" font-family="IBM Plex Sans, sans-serif" font-size="11">Демки SC / Bandcamp</text>
+
+            <circle class="svg-ping d2" cx="275" cy="108" r="9" fill="none" stroke="#34e5a2" stroke-width="1.5"/>
+            <circle cx="275" cy="108" r="7" fill="#34e5a2"/>
+            <text x="275" y="134" text-anchor="middle" fill="#f4f4f2" font-family="IBM Plex Mono, monospace" font-size="11.5">Т-12 мес.</text>
+            <text x="275" y="152" text-anchor="middle" fill="#787885" font-family="IBM Plex Sans, sans-serif" font-size="11">TG / Audiomack / 3 фита</text>
+
+            <circle class="svg-ping d3" cx="455" cy="108" r="9" fill="none" stroke="#34e5a2" stroke-width="1.5"/>
+            <circle cx="455" cy="108" r="7" fill="#34e5a2"/>
+            <text x="455" y="134" text-anchor="middle" fill="#f4f4f2" font-family="IBM Plex Mono, monospace" font-size="11.5">Т-6 мес.</text>
+            <text x="455" y="152" text-anchor="middle" fill="#787885" font-family="IBM Plex Sans, sans-serif" font-size="11">TikTok velocity / RA</text>
+
+            <circle cx="655" cy="108" r="7" fill="#ff4d2e"/>
+            <text x="655" y="134" text-anchor="middle" fill="#f4f4f2" font-family="IBM Plex Mono, monospace" font-size="11.5">Т-2 мес.</text>
+            <text x="655" y="152" text-anchor="middle" fill="#787885" font-family="IBM Plex Sans, sans-serif" font-size="11">Первые плейлисты DSP</text>
+
+            <circle cx="845" cy="108" r="7" fill="#ff4d2e"/>
+            <text x="845" y="134" text-anchor="middle" fill="#f4f4f2" font-family="IBM Plex Mono, monospace" font-size="11.5">Т-0 (пик)</text>
+            <text x="845" y="152" text-anchor="middle" fill="#787885" font-family="IBM Plex Sans, sans-serif" font-size="11">Чарты и аукцион лейблов</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE VERIFIED RADAR PREVIEW (18 REAL EXAMPLES · 2 MODES!) -->
+  <section id="radar" class="sec-alt">
+    <div class="wrap">
+      <span class="eyebrow mint">01 · Живой прототип выдачи (18 проверенных ссылок · 2 режима)</span>
+      <h2>Как выглядит еженедельный радар — на реальных примерах 2025–2026</h2>
+      <p class="lead">
+        Никаких синтетических заглушек: переключите пресет радара между <strong>«Вкусом Hyperboloid»</strong> (footwork 160 BPM, breakcore, dariacore, baile × UKG, панафриканский бас) и <strong>«Всеми жанрами · Global»</strong>. Все 18 карточек ведут на живые релизы и медиа. Кликните «Огонь / Следить / Мимо» — так Human-in-the-loop перевешивает источники под вкус команды.
+      </p>
+
+      <div class="radar-shell reveal">
+        <div class="radar-mode-bar">
+          <div class="mode-switch" role="tablist" aria-label="Режим вкуса радара">
+            <button class="mode-btn active" role="tab" aria-selected="true" data-mode="hyperboloid">Вкус Hyperboloid (9)</button>
+            <button class="mode-btn global-mode" role="tab" aria-selected="false" data-mode="global">Все жанры · Global (9)</button>
+          </div>
+          <div class="mode-hint" id="modeHint">ДНК Hyperboloid: footwork/160 BPM, breakcore, dariacore, baile × UKG, панафриканский бас</div>
+        </div>
+
+        <div class="radar-top">
+          <div class="radar-tabs" role="tablist" aria-label="Категории радара">
+            <button class="radar-tab active" role="tab" aria-selected="true" data-rtab="curators">Люди-лейблы (3)</button>
+            <button class="radar-tab" role="tab" aria-selected="false" data-rtab="scenes">Микро-сцены (3)</button>
+            <button class="radar-tab" role="tab" aria-selected="false" data-rtab="artists">Ранние артисты (3)</button>
+          </div>
+          <div class="radar-status"><span class="live-dot" aria-hidden="true"></span><span>LIVE · Выпуск #01 · проверка 22.12.2026</span></div>
+        </div>
+
+        <div class="radar-items" id="radarItems"></div>
+        <div class="radar-log" id="radarLog">Кликните «Огонь», «Следить» или «Мимо» на любой карточке — система покажет пересчёт веса источника и куратора.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOTA & WHITE SPACE -->
+  <section id="sota">
+    <div class="wrap">
+      <span class="eyebrow">02 · SOTA-рынок 2026</span>
+      <h2>Почему существующие A&amp;R-платформы слепы к андеграунду</h2>
+      <p class="lead">
+        В 2025–2026 гг. лидеры рынка добавили MCP-серверы и AI-чат, но модель осталась прежней — <strong>lookup по уже вышедшим на DSP артистам</strong>. Андеграунд в Африке, РФ и LATAM живёт на других площадках за месяцы до Spotify.
+      </p>
+
+      <div class="sota-grid">
+        <article class="card">
+          <div class="card-head">
+            <span class="card-name">Chartmetric</span>
+            <span class="pill">$117–150/мес · MCP</span>
+          </div>
+          <p>14M+ артистов, Flow AI, Prepaid API от $0,01/кредит. Отлично для верификации цифр, но работает в режиме поиска по уже известному имени.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="card-name">Soundcharts &amp; Viberate</span>
+            <span class="pill">€99–$129/мес · MCP</span>
+          </div>
+          <p>20M+ артистов, радио, фестивали, плейлисты и готовые MCP-серверы. Сильный слой подтверждения, но не видят pre-DSP демки и локальные чаты.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="card-name">AIDAR (релиз сент 2026)</span>
+            <span class="pill">€79–132/seat</span>
+          </div>
+          <p>Самый близкий агентный стартап (Гамбург): запускает автономные текстовые брифы с human-in-the-loop, но жёстко ограничен базой «≥1 релиз на DSP».</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="card-name">Cyanite</span>
+            <span class="pill">Аудио-эмбеддинги</span>
+          </div>
+          <p>Мультимодальный поиск по звуку, настроению и AI Music Detection. Инструмент для каталогов и синка, без социального графа и регионального A&amp;R.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="card-name">Luminate &amp; Songstats</span>
+            <span class="pill">Чарты / алерты</span>
+          </div>
+          <p>Luminate фиксирует уже состоявшийся спрос (новые артисты отсутствуют до первых больших цифр); Songstats — реалтайм-трекинг выбранных профилей.</p>
+        </article>
+
+        <article class="card highlight">
+          <div class="card-head">
+            <span class="card-name">Hyperboloid AI Scout</span>
+            <span class="pill accent">Белое пятно рынка</span>
+          </div>
+          <p>Ловит <strong>ускорение слабых pre-DSP сигналов</strong> в локальных экосистемах (Африка, РФ, UK/EU, LATAM, Азия) и строит <strong>обратный граф «людей-лейблов»</strong> с защитой от AI-слопа.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGIONS -->
+  <section id="regions" class="sec-alt">
+    <div class="wrap">
+      <span class="eyebrow">03 · Глобальная матрица (все регионы, любые жанры)</span>
+      <h2>Где на самом деле рождается андеграунд по регионам</h2>
+      <p class="lead">
+        Нельзя скаутить Лагос, Москву и Лондон одними и теми же источниками. Система строится на модульных региональных пакетах — выберите регион, чтобы увидеть реальную механику 2026 года.
+      </p>
+
+      <div class="region-tabs" role="tablist" aria-label="Регионы скаутинга">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-region="africa">Африка</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-region="cis">РФ и СНГ</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-region="eu">UK и Европа</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-region="latam">LATAM</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-region="asia">Азия</button>
+      </div>
+
+      <div class="region-panel" id="regionPanel" aria-live="polite">
+        <div>
+          <span class="pill accent" id="regBadge">Самый быстрорастущий рынок · +25% IFPI</span>
+          <h3 id="regTitle" style="margin-top:12px;">Африка: Лагос, Аккра, Найроби, Йоханнесбург</h3>
+          <ul class="region-list" id="regPoints">
+            <li><strong>Audiomack — главный pre-DSP хаб:</strong> 15,3 млн MAU и 4,9 млн DAU только в Нигерии, №1 в 22 странах Африки, 1,9 млрд офлайн-загрузок. Именно сюда заливают микстейпы и фристайлы до дистрибьюторов, и сюда первыми смотрят A&amp;R в Лагосе.</li>
+            <li><strong>Boomplay + TikTok:</strong> классическая цепочка взлёта — 15–25-секундный сниппет в TikTok → всплеск поиска → подхват в Audiomack и Boomplay (Spotify ловит уже диаспору в Лондоне и США).</li>
+            <li><strong>WhatsApp и граф фитов:</strong> до 70% артистов локальных фестивалей Ганы ещё нет в Spotify. Локальные A&amp;R мониторят WhatsApp-статусы и правило трёх фитов: «если 3 андеграунд-артиста позвали одного неизвестного на фит — это сигнал».</li>
+          </ul>
+        </div>
+        <div class="region-side">
+          <div class="region-box">
+            <div class="region-box-lbl">Первичные источники</div>
+            <div class="region-box-val" id="regSources">Audiomack Trending, Boomplay, TikTok Sound Velocity (#GhanaTikTok / NG / ZA), YouTube (Кения/Восточная Африка), Bandcamp.</div>
+          </div>
+          <div class="region-box">
+            <div class="region-box-lbl">Жанры и сцены (широко)</div>
+            <div class="region-box-val" id="regScenes">Afrobeats, 3-Step, Amapiano, Gqom, Alté, Asakaa (Гана), Gengetone / Arbantone / Nairobi Drill, Bongo, локальный хип-хоп и R&amp;B.</div>
+          </div>
+          <div class="region-box">
+            <div class="region-box-lbl">Кто здесь «человек-лейбл»</div>
+            <div class="region-box-val" id="regCurators">Локальные DJ-коллективы, авторы микстейпов на Audiomack, независимые микро-лейблы (Найроби, Лагос, Аккра, Йоханнесбург).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LABEL-PERSON FINDER + SVG GRAPH -->
+  <section id="label-person">
+    <div class="wrap">
+      <span class="eyebrow mint">04 · Механика под «терпеливый капитал»</span>
+      <h2>Обратный граф: как находить «людей-лейблов» алгоритмически</h2>
+      <p class="lead">
+        Артиста видно по треку, но куратора или основателя будущего микро-лейбла нет в чартах. Мы откатываем таймлайн выстреливших артистов на 3–18 месяцев назад и вычисляем узлы с самым высоким <strong>Early-Spotter Score</strong>.
+      </p>
+
+      <!-- SVG DIAGRAM 2: REVERSE EARLY-SPOTTER GRAPH -->
+      <div class="diagram-box">
+        <div class="diagram-head">
+          <div class="diagram-title">Обратный граф ранних касаний (Reverse Early-Spotter Graph)</div>
+          <div class="diagram-sub">От выстреливших артистов назад к кураторам и микро-лейблам</div>
+        </div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 960 265" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема обратного графа поиска людей-лейблов">
+            <!-- Edges -->
+            <path class="svg-flow" d="M 275 72 C 350 72, 360 66, 435 66" stroke="#34e5a2" stroke-width="2" stroke-opacity="0.8"/>
+            <path class="svg-flow" d="M 275 72 C 350 72, 360 132, 435 132" stroke="#34e5a2" stroke-width="1.6" stroke-opacity="0.5"/>
+            <path class="svg-flow" d="M 275 132 C 350 132, 360 132, 435 132" stroke="#34e5a2" stroke-width="2" stroke-opacity="0.8"/>
+            <path class="svg-flow" d="M 275 132 C 350 132, 360 198, 435 198" stroke="#34e5a2" stroke-width="1.6" stroke-opacity="0.5"/>
+            <path class="svg-flow" d="M 275 198 C 350 198, 360 198, 435 198" stroke="#34e5a2" stroke-width="2" stroke-opacity="0.8"/>
+
+            <path class="svg-flow-hot" d="M 655 66 C 705 66, 710 132, 745 132" stroke="#ff4d2e" stroke-width="2.2"/>
+            <path class="svg-flow-hot" d="M 655 132 L 745 132" stroke="#ff4d2e" stroke-width="2.2"/>
+            <path class="svg-flow-hot" d="M 655 198 C 705 198, 710 132, 745 132" stroke="#ff4d2e" stroke-width="2.2"/>
+
+            <!-- Column 1: Breakout artists -->
+            <text x="28" y="28" fill="#787885" font-family="IBM Plex Mono, monospace" font-size="11">01 · ВЫСТРЕЛИВШИЕ (12–24 МЕС.)</text>
+            <rect x="28" y="46" width="247" height="48" rx="8" fill="#1a1a21" stroke="rgba(255,255,255,0.18)"/>
+            <text x="44" y="67" fill="#f4f4f2" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="600">Артист A (1M+ стримов)</text>
+            <text x="44" y="83" fill="#787885" font-family="IBM Plex Mono, monospace" font-size="10.5">откат таймлайна на Т-12 мес.</text>
+
+            <rect x="28" y="108" width="247" height="48" rx="8" fill="#1a1a21" stroke="rgba(255,255,255,0.18)"/>
+            <text x="44" y="129" fill="#f4f4f2" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="600">Артист B (Coachella / чарт)</text>
+            <text x="44" y="145" fill="#787885" font-family="IBM Plex Mono, monospace" font-size="10.5">откат таймлайна на Т-9 мес.</text>
+
+            <rect x="28" y="170" width="247" height="48" rx="8" fill="#1a1a21" stroke="rgba(255,255,255,0.18)"/>
+            <text x="44" y="191" fill="#f4f4f2" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="600">Артист C («Искра» / лейбл)</text>
+            <text x="44" y="207" fill="#787885" font-family="IBM Plex Mono, monospace" font-size="10.5">откат таймлайна на Т-14 мес.</text>
+
+            <!-- Column 2: First-touch nodes -->
+            <text x="435" y="28" fill="#34e5a2" font-family="IBM Plex Mono, monospace" font-size="11">02 · РАННИЕ КАСАНИЯ (КТО ПЕРВЫЙ?)</text>
+            <rect x="435" y="42" width="220" height="48" rx="8" fill="rgba(52,229,162,0.08)" stroke="rgba(52,229,162,0.45)"/>
+            <text x="451" y="63" fill="#f4f4f2" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">SC Liked By + Bandcamp</text>
+            <text x="451" y="79" fill="#34e5a2" font-family="IBM Plex Mono, monospace" font-size="10.5">первые покупки и репосты</text>
+
+            <rect x="435" y="108" width="220" height="48" rx="8" fill="rgba(52,229,162,0.08)" stroke="rgba(52,229,162,0.45)"/>
+            <text x="451" y="129" fill="#f4f4f2" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">TG / Audiomack / Фиты</text>
+            <text x="451" y="145" fill="#34e5a2" font-family="IBM Plex Mono, monospace" font-size="10.5">локальные кураторы и миксы</text>
+
+            <rect x="435" y="174" width="220" height="48" rx="8" fill="rgba(52,229,162,0.08)" stroke="rgba(52,229,162,0.45)"/>
+            <text x="451" y="195" fill="#f4f4f2" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="600">Лайн-апы RA и радио</text>
+            <text x="451" y="211" fill="#34e5a2" font-family="IBM Plex Mono, monospace" font-size="10.5">NTS / Rinse / клубные букеры</text>
+
+            <!-- Column 3: Output -->
+            <text x="745" y="28" fill="#ff4d2e" font-family="IBM Plex Mono, monospace" font-size="11">03 · ПАЙПЛАЙН ФОНДА</text>
+            <rect x="745" y="64" width="190" height="136" rx="12" fill="rgba(255,77,46,0.12)" stroke="#ff4d2e" stroke-width="1.8"/>
+            <text x="763" y="96" fill="#ff4d2e" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">EARLY-SPOTTER</text>
+            <text x="763" y="122" fill="#f4f4f2" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700">«Человек-лейбл»</text>
+            <text x="763" y="146" fill="#b2b2bc" font-family="IBM Plex Sans, sans-serif" font-size="12">Доказанный Hit Rate</text>
+            <text x="763" y="164" fill="#b2b2bc" font-family="IBM Plex Sans, sans-serif" font-size="12">и доступ к сцене —</text>
+            <text x="763" y="182" fill="#34e5a2" font-family="IBM Plex Mono, monospace" font-size="11.5">готов под капитал</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="formula-bar">
+        <div class="formula-code">
+          <span>Early-Spotter Score</span> =<br>
+          Hit Rate (доля выросших артистов)<br>
+          × Lead Time (мес. до мейнстрима)<br>
+          × Network Centrality (вес в графе)
+        </div>
+        <div class="proof-pills">
+          <div><strong>Nature Scientific Reports (2024):</strong> 300 млн прослушиваний и граф 2,7 млн узлов — фактор социального влияния повышает precision на ~50%.</div>
+          <div><strong>PLOS ONE / arXiv («Hit-Savvy»):</strong> устойчивая когорта ранних споттеров обгоняет модели временных рядов (AUC = 0,79).</div>
+          <div><strong>SoundCloud Report 2026:</strong> слушатели через <em>Liked By</em> плейлисты вовлекаются в 3×+ раза чаще.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE + 3 TRAPS -->
+  <section id="stack" class="sec-alt">
+    <div class="wrap">
+      <span class="eyebrow">05 · Инженерная архитектура и 3 ловушки 2026</span>
+      <h2>5 слоёв системы — на готовых MCP и без лицензионных мин</h2>
+      <p class="lead">
+        Не изобретаем велосипед: стыкуем готовые MCP-серверы 2026 года, дешёвые региональные сборщики и строим уникальную ценность в графе кураторов и антифрод-щите.
+      </p>
+
+      <div class="layers-grid">
+        <div class="layer-row">
+          <div class="layer-tag">СЛОЙ 01 · СБОР</div>
+          <div>
+            <div class="layer-title">Региональные сборщики и MCP-коннекторы</div>
+            <div class="layer-desc">Лёгкие крон-коллекторы под локальные площадки + официальные MCP-серверы для кросс-верификации. YouTube трекается через списки каналов (обход жёсткого лимита 100 search/день).</div>
+          </div>
+          <div class="layer-tools">bandcamp-mcp (MIT)<br>musicbrainz-mcp (Apache-2.0)<br>Chartmetric / Soundcharts MCP<br>Apify TikTok · Telethon · RA</div>
+        </div>
+
+        <div class="layer-row">
+          <div class="layer-tag">СЛОЙ 02 · ПАМЯТЬ</div>
+          <div>
+            <div class="layer-title">Граф сущностей и коммерчески чистый аудио-слой</div>
+            <div class="layer-desc">Склейка «Артист ↔ Трек ↔ Куратор ↔ Микро-лейбл ↔ Город» через MusicBrainz MBID/ISRC + векторные аудио-эмбеддинги для поиска похожих звучаний без привязки к тегам.</div>
+          </div>
+          <div class="layer-tools">Postgres + pgvector<br>MERT (Apache-2.0)<br>LAION-CLAP (Apache-2.0)<br>Librosa (ISC)</div>
+        </div>
+
+        <div class="layer-row">
+          <div class="layer-tag">СЛОЙ 03 · ЩИТ</div>
+          <div>
+            <div class="layer-title">AI-Slop &amp; Bot-Farm Shield</div>
+            <div class="layer-desc">Обязательный фильтр 2026 года: отсекает синтетический AI-поток и накрутку через требование роста минимум в 2 независимых слоях + проверку реального графа фитов, покупок и офлайна.</div>
+          </div>
+          <div class="layer-tools">Cross-Signal Verifier<br>Human-Proof Graph<br>Velocity Ratio (2nd deriv.)</div>
+        </div>
+
+        <div class="layer-row">
+          <div class="layer-tag">СЛОЙ 04 · АГЕНТЫ</div>
+          <div>
+            <div class="layer-title">Мультиагентный скоринг и кластеризация</div>
+            <div class="layer-desc">Четыре специализированных агента: Trend Velocity (ускорение), Scene Mapper (сборка разрозненных артистов в течение), Label-Person (пересчёт Early-Spotter Score) и Digest Writer.</div>
+          </div>
+          <div class="layer-tools">Velocity Agent<br>Scene Mapper Agent<br>Label-Person Agent</div>
+        </div>
+
+        <div class="layer-row">
+          <div class="layer-tag">СЛОЙ 05 · ВКУС</div>
+          <div>
+            <div class="layer-title">Еженедельный радар + Human-in-the-loop</div>
+            <div class="layer-desc">15-минутный дайджест в Telegram/Notion для команды. Каждый клик Димы и A&amp;R («огонь / следить / мимо») автоматически перевешивает источники и кураторов под вкус фонда.</div>
+          </div>
+          <div class="layer-tools">Telegram Bot / Notion<br>Feedback Weighting Loop<br>CRM сделок фонда</div>
+        </div>
+      </div>
+
+      <div class="traps-grid">
+        <article class="trap-card">
+          <div class="trap-kicker">Ловушка 01 · Антифрод</div>
+          <h3>Потоп AI-слопа и бот-ферм</h3>
+          <p>Deezer получает ~90 000 полностью AI-сгенерированных треков в день (&gt;50% пиковых загрузок) и убрал &gt;42 млн треков из рекомендаций. Дело DOJ (окт 2026): 10 000 ботов размазывали стримы ниже порогов антифрода.</p>
+          <div class="trap-fix">Решение: пропускать в радар только сигналы с кросс-подтверждением в 2+ слоях и живым графом кураторов/фитов.</div>
+        </article>
+
+        <article class="trap-card">
+          <div class="trap-kicker">Ловушка 02 · Лицензии</div>
+          <h3>Мина в аудио-моделях</h3>
+          <p>Популярная библиотека Essentia имеет лицензию AGPL-3.0, а предобученные модели MTG (включая Discogs-EffNet) — некоммерческую CC BY-NC-SA 4.0. Это блокирует коммерческий SaaS / Ambition AI.</p>
+          <div class="trap-fix">Решение: коммерчески чистый стек с первого дня — MERT (Apache-2.0) + LAION-CLAP (Apache-2.0 веса) + Librosa (ISC).</div>
+        </article>
+
+        <article class="trap-card safe">
+          <div class="trap-kicker">Ловушка 03 · API-лимиты</div>
+          <h3>Закрытый Spotify и TikTok</h3>
+          <p>Spotify с ноября 2024 закрыл audio-features, recommendations и related-artists для новых приложений. TikTok Research API прямо запрещает коммерческое использование.</p>
+          <div class="trap-fix">Решение: обходить Spotify на входе через SoundCloud, Bandcamp, Audiomack и Telegram; TikTok снимать через Apify ($19/мес) и Chartmetric MCP.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MVP PLAN & BUDGET -->
+  <section id="mvp">
+    <div class="wrap">
+      <span class="eyebrow">06 · Запуск без раздувания бюджета</span>
+      <h2>MVP за 3 недели: от калибровки до первого боевого радара</h2>
+      <p class="lead">
+        Быстрый пилот на 3 контрастных регионах (РФ/Москва + Африка + UK/LATAM), чтобы на живых выдачах проверить точность и решить: оставить как внутренний инструмент фонда или упаковать в модуль Ambition AI.
+      </p>
+
+      <div class="mvp-grid">
+        <article class="card">
+          <div class="card-head">
+            <span class="card-name">Неделя 1 · Калибровка</span>
+            <span class="pill accent">Дни 1–7</span>
+          </div>
+          <p>Интервью с Димой и A&amp;R: 15–20 референсов, фиксация критериев «вкуса» и выбор 3 пилотных регионов. Сборка стартовой карты из 40–60 сигнальных кураторов и каналов.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="card-name">Неделя 2 · Пайплайн и граф</span>
+            <span class="pill">Дни 8–14</span>
+          </div>
+          <p>Подключение MCP и региональных сборщиков, настройка AI-Slop Shield (2+ независимых слоя) и первый ретроспективный прогон «обратного графа» людей-лейблов.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="card-name">Неделя 3 · Боевой радар</span>
+            <span class="pill mint">Дни 15–21</span>
+          </div>
+          <p>Первый еженедельный дайджест в Telegram/Notion (микро-сцены, ранние артисты, люди-лейблы). Разбор с командой, разметка весов и план масштабирования на все регионы.</p>
+        </article>
+      </div>
+
+      <div class="budget-grid">
+        <div class="card">
+          <div class="card-head">
+            <span class="card-name">Смета инфраструктуры MVP</span>
+            <span class="pill mint">$70–220 / мес</span>
+          </div>
+          <div class="budget-list">
+            <div class="budget-row">
+              <span>Chartmetric Prepaid MCP или Soundcharts Starter</span>
+              <span class="budget-val">$10–50 / мес</span>
+            </div>
+            <div class="budget-row">
+              <span>Apify TikTok Sound Scraper (sound velocity)</span>
+              <span class="budget-val">$19–40 / мес</span>
+            </div>
+            <div class="budget-row">
+              <span>Open-source стек (bandcamp-mcp, musicbrainz-mcp, Telethon, RA, MERT/CLAP)</span>
+              <span class="budget-val">$0</span>
+            </div>
+            <div class="budget-row">
+              <span>LLM API (агенты скоринга, кластеризации, дайджеста)</span>
+              <span class="budget-val">$30–100 / мес</span>
+            </div>
+            <div class="budget-row">
+              <span>VPS + Postgres/pgvector (крон-сборщики)</span>
+              <span class="budget-val">$15–30 / мес</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-name">Почему могу собрать это руками</span>
+            <span class="pill">AI Ops + Органика</span>
+          </div>
+          <p>Строю боевые мультиагентные контуры и органические медиа-системы с жёсткой привязкой к экономике:</p>
+          <ul style="margin-top:10px;padding-left:18px;font-size:13.6px;color:var(--ink-soft);display:grid;gap:6px;">
+            <li>Органическая сеть YouTube Shorts с нуля: <strong>$25–50 тыс./мес</strong>, ROI ~1 770%, понимание механики 10-сек хуков и удержания.</li>
+            <li>P&amp;L-бот автоотчётности (снял <strong>30–60 ч/мес</strong>) и автосинк лидов CRM (<strong>3,5 ч → 14 сек</strong>).</li>
+            <li>Мультиагентная среда с MCP-коннекторами (Telegram, почта, Notion, CRM) и автоматизацией регулярного ресёрча.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA & SOURCES -->
+  <section class="sec-alt" style="padding: 52px 0;">
+    <div class="wrap">
+      <div class="card highlight" style="padding: 28px;">
+        <span class="eyebrow">Следующий шаг в январе</span>
+        <h2>Обсудить пилот и калибровку под Hyperboloid</h2>
+        <p class="lead" style="margin-top:8px;">
+          Готов за 20 минут пройтись по архитектуре, выбрать 3 стартовых региона (включая Африку и РФ) и запустить 3-недельный MVP либо обсудить формат постоянной роли.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-solid" href="https://t.me/timurkopylov" target="_blank" rel="noopener">Написать в Telegram (@timurkopylov)</a>
+        </div>
+      </div>
+
+      <details style="margin-top: 22px;">
+        <summary style="cursor:pointer;font-family:var(--mono);font-size:12px;color:var(--ink-muted);">Первоисточники SOTA-ресёрча (2024–2026) — раскрыть список</summary>
+        <div class="sources-list">
+          <div>1. OMD2 Special Report: AI &amp; Discoverability in Music Technology (июнь 2026) — <a href="https://www.omd2.eu/reports/OMD2-AI-Discoverability-Special-Report-June-2026.pdf" target="_blank" rel="noopener">omd2.eu</a></div>
+          <div>2. Nature Scientific Reports (апр 2024): Quantifying homophily &amp; influencer networks on song popularity — <a href="https://www.nature.com/articles/s41598-024-58969-w" target="_blank" rel="noopener">nature.com</a></div>
+          <div>3. SoundCloud Music Intelligence Report 2026 (Scenes to Watch &amp; Main) — <a href="https://soundcloud.com/company/music-intelligence-report-2026/" target="_blank" rel="noopener">soundcloud.com</a></div>
+          <div>4. Billboard: How Audiomack Became a Streaming Power Player in Africa — <a href="https://www.billboard.com/pro/audiomack-africa-streaming-artist-discovery-charlotte-bwana/" target="_blank" rel="noopener">billboard.com</a></div>
+          <div>5. Deezer Newsroom (окт 2026): AI Music Detection (~90K AI tracks/day, &gt;42M filtered) — <a href="http://newsroom-deezer.com/2026/10/ai-music-detection-time-best-inventions-2026/" target="_blank" rel="noopener">newsroom-deezer.com</a></div>
+          <div>6. U.S. DOJ SDNY (окт 2026): AI Music Streaming Fraud Sentencing — <a href="https://www.justice.gov/usao-sdny/pr/north-carolina-man-sentenced-18-months-prison-super-intelligence-assisted-music" target="_blank" rel="noopener">justice.gov</a></div>
+          <div>7. Chartmetric API/MCP, Soundcharts API/MCP, Viberate MCP, AIDAR (Dealroom), bandcamp-mcp (MIT), musicbrainz-mcp-server (Apache-2.0), OpenMIRLab License Registry (июль 2026).</div>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span>Тимур Копылов · концепт для Дмитрия Гарина (Hyperboloid / Ambition AI)</span>
+    <span>Декабрь 2026 · закрытая страница (noindex)</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // 1. Russian typography safeguard
+  const PREPS = /(^|[\s(«„—])(в|во|к|ко|с|со|у|о|об|обо|и|а|но|на|по|за|из|от|до|не|ни|да|под|над|при|про|для|без|или|как|что|из-за|из-под) /gi;
+  const PARTICLES = / (же|бы|ли)(?=[\s.,!?;:»”)—]|$)/gi;
+  const DASHES = / ([—→])/g;
+  const NUM_UNITS = /(\d)\s+(тыс\.|млн|млрд|₽|\$|€|%|ч|мин|сек|дн\.|нед\.|мес\.|год|лет|чел\.|MAU|DAU|×)/gi;
+
+  function fixText(str) {
+    let out = str;
+    for (let i = 0; i < 2; i++) out = out.replace(PREPS, '$1$2\u00A0');
+    out = out.replace(PARTICLES, '\u00A0$1');
+    out = out.replace(DASHES, '\u00A0$1');
+    out = out.replace(NUM_UNITS, '$1\u00A0$2');
+    return out;
+  }
+
+  function applyTypography(root) {
+    const walker = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        if (!node.parentElement) return NodeFilter.FILTER_REJECT;
+        const tag = node.parentElement.tagName.toUpperCase();
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return NodeFilter.FILTER_REJECT;
+        if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (n) { n.nodeValue = fixText(n.nodeValue); });
+  }
+
+  // 2. Reading progress & ScrollSpy
+  const progressBar = document.getElementById('readProgress');
+  const navLinks = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
+  const spyTargets = navLinks.map(function (a) {
+    return { link: a, el: document.querySelector(a.getAttribute('href')) };
+  }).filter(function (x) { return x.el; });
+
+  function onScroll() {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    if (progressBar && max > 0) {
+      progressBar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, window.scrollY / max)).toFixed(4) + ')';
+    }
+    const y = window.scrollY + 130;
+    let activeIdx = -1;
+    for (let i = 0; i < spyTargets.length; i++) {
+      if (spyTargets[i].el.offsetTop <= y) activeIdx = i;
+    }
+    spyTargets.forEach(function (t, i) {
+      t.link.classList.toggle('active', i === activeIdx);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // 3. Interactive Region Matrix
+  const REGIONS = {
+    africa: {
+      badge: 'Самый быстрорастущий рынок · +25% IFPI',
+      title: 'Африка: Лагос, Аккра, Найроби, Йоханнесбург',
+      points: [
+        '<strong>Audiomack — главный pre-DSP хаб:</strong> 15,3 млн MAU и 4,9 млн DAU только в Нигерии, №1 в 22 странах Африки, 1,9 млрд офлайн-загрузок. Именно сюда заливают микстейпы и фристайлы до дистрибьюторов, и сюда первыми смотрят A&R в Лагосе.',
+        '<strong>Boomplay + TikTok:</strong> классическая цепочка взлёта — 15–25-секундный сниппет в TikTok → всплеск поиска → подхват в Audiomack и Boomplay (Spotify ловит уже диаспору в Лондоне и США).',
+        '<strong>WhatsApp и граф фитов:</strong> до 70% артистов локальных фестивалей Ганы ещё нет в Spotify. Локальные A&R мониторят WhatsApp-статусы и правило трёх фитов: «если 3 андеграунд-артиста позвали одного неизвестного на фит — это сигнал».'
+      ],
+      sources: 'Audiomack Trending, Boomplay, TikTok Sound Velocity (#GhanaTikTok / NG / ZA), YouTube (Кения/Восточная Африка), Bandcamp.',
+      scenes: 'Afrobeats, 3-Step, Amapiano, Gqom, Alté, Asakaa (Гана), Gengetone / Arbantone / Nairobi Drill, Bongo, локальный хип-хоп и R&B.',
+      curators: 'Локальные DJ-коллективы, авторы микстейпов на Audiomack, независимые микро-лейблы (Найроби, Лагос, Аккра, Йоханнесбург).'
+    },
+    cis: {
+      badge: 'Локальный андеграунд · SoundCloud + Telegram',
+      title: 'РФ и СНГ: Москва, Санкт-Петербург, регионы',
+      points: [
+        '<strong>Связка SoundCloud + Telegram:</strong> несмотря на блокировку SoundCloud с 2022 года, волна 2023–2026 (Madk1d — 3,5 млн на Яндексе, Тёмный Принц — ~2 млн) рождается именно через демки и неочищенные сэмплы в SC + TG-каналы.',
+        '<strong>Холодный старт «Нитро» → «Искра»:</strong> Яндекс Музыка получает 55 000 релизов в неделю (80% от артистов <5 000 слушателей). «Нитро» по аудио-векторам даёт в среднем 22× рост недельных стримов.',
+        '<strong>Telegram-кураторы как официальный фильтр:</strong> VK Music прямо опирается на авторов нишевых Telegram-каналов и музыкальных журналистов при отборе перспективных артистов.'
+      ],
+      sources: 'Telegram-каналы и чаты (Telethon), SoundCloud API, Яндекс Музыка «Нитро» / «Искра», VK Music «Новые имена», Bandcamp.',
+      scenes: 'Пост-саундклауд рэп, гиперпоп, дарк-электро/EBM, инди-рок, кассетная электроника, локальные региональные сцены.',
+      curators: 'Авторы нишевых Telegram-каналов, независимые микро-лейблы (напр. «Личная Звукозапись»), букеры локальных шоукейсов.'
+    },
+    eu: {
+      badge: 'Высокая плотность сцен · SoundCloud + Bandcamp + RA',
+      title: 'UK и Европа: Лондон, Берлин, Париж, Мадрид',
+      points: [
+        '<strong>Взрывной рост ниш на SoundCloud:</strong> UK underground rap вырос почти на 300% в 2025 году (кросс-опыление с US jerk-продюсерами), #schranz +83%, загрузки #DJset +39% YoY.',
+        '<strong>Bandcamp как фильтр деньгами:</strong> покупки коллекционеров и списки фан-поддержки показывают реальную платёжеспособную лояльность, которую почти невозможно подделать ботами.',
+        '<strong>Офлайн-подтверждение через Resident Advisor:</strong> лайн-апы небольших клубов и радио-треклисты (NTS, Rinse, Boiler Room) подтверждают, что за звуком стоит живая сцена.'
+      ],
+      sources: 'SoundCloud API, bandcamp-mcp (MIT), resident-advisor-scraper, треклисты NTS / Rinse / 1001Tracklists, Reddit.',
+      scenes: 'UK underground rap, garage, minimal tech house, hard techno / #schranz, experimental indie, ambient, гибридная клубная сцена.',
+      curators: 'Резиденты независимого радио (NTS/Rinse), активные коллекционеры Bandcamp, владельцы микро-лейблов и букеры камерных клубов.'
+    },
+    latam: {
+      badge: 'Коллективы и UGC-звук · +81% YoY',
+      title: 'LATAM: Мехико, Сан-Паулу, Богота, Буэнос-Айрес',
+      points: [
+        '<strong>Сцены вокруг коллективов:</strong> мексиканский реггетон (якорный коллектив La Obsesión Factory в Мехико) вырос на +81% на SoundCloud (78% Gen Z) и породил микро-течение #chugg с удвоением стримов в США.',
+        '<strong>Клубные микро-лейблы:</strong> локальные площадки вроде боготского Club Kaputt рождают собственные лейблы (Kaputt.wav), соединяя локальный андеграунд с международным клубным рынком.',
+        '<strong>YouTube + TikTok velocity:</strong> первичная волна идёт через неофициальные YouTube-аплоадеры и взрыв UGC-роликов на 10-секундный фрагмент звука.'
+      ],
+      sources: 'SoundCloud региональные теги, TikTok Sound Scraper (LATAM), YouTube Shorts / архивные каналы, Bandcamp.',
+      scenes: 'Mexican reggaeton / #chugg, baile funk, guaracha, колумбийский дарк-клаб, Latin trap, alt-indie.',
+      curators: 'Основатели городских арт-коллективов (CDMX, SP, Богота), клубные микро-лейблы, YouTube-архиваторы и продюсеры.'
+    },
+    asia: {
+      badge: 'Локальные клубные сплавы · YouTube + SoundCloud',
+      title: 'Азия: Ханой, Бангкок, Сеул, Токио, Джакарта',
+      points: [
+        '<strong>Уникальные региональные течения:</strong> SoundCloud 2026 выделяет вьетнамский Vinahouse и Southeast Asian breakbeat как быстрорастущие локальные сцены на стыке локальной культуры и глобального клуба.',
+        '<strong>Визуально-звуковые микро-комьюнити:</strong> андеграунд Восточной и Юго-Восточной Азии активно растёт через YouTube-миксы, короткие видео и кросс-коллабы с диаспорой в UK/US.',
+        '<strong>Ранний фильтр перед локальными DSP:</strong> на этапе MVP ловим сигналы через SoundCloud, YouTube/TikTok и Bandcamp; на фазе масштабирования подключаются локальные азиатские площадки.'
+      ],
+      sources: 'SoundCloud (#vinahouse, SEA breakbeat), YouTube Shorts и миксы, Bandcamp, TikTok, локальные Discord/IG-комьюнити.',
+      scenes: 'Vinahouse, SEA breakbeat, K-indie / K-hip-hop андеграунд, японский shoegaze / электроника, индонезийский funkot.',
+      curators: 'Авторы YouTube-миксов, организаторы локальных rave/DIY-вечеринок, нишевые продюсеры-кураторы.'
+    }
+  };
+
+  const regBtns = Array.from(document.querySelectorAll('.tab-btn[data-region]'));
+  const regBadge = document.getElementById('regBadge');
+  const regTitle = document.getElementById('regTitle');
+  const regPoints = document.getElementById('regPoints');
+  const regSources = document.getElementById('regSources');
+  const regScenes = document.getElementById('regScenes');
+  const regCurators = document.getElementById('regCurators');
+  const regPanel = document.getElementById('regionPanel');
+
+  regBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const key = btn.dataset.region;
+      const d = REGIONS[key];
+      if (!d) return;
+      regBtns.forEach(function (b) {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      regPanel.classList.remove('is-switching');
+      void regPanel.offsetWidth;
+      regPanel.classList.add('is-switching');
+      regBadge.textContent = d.badge;
+      regTitle.textContent = d.title;
+      regPoints.innerHTML = d.points.map(function (p) { return '<li>' + p + '</li>'; }).join('');
+      regSources.textContent = d.sources;
+      regScenes.textContent = d.scenes;
+      regCurators.textContent = d.curators;
+      applyTypography(regPanel);
+    });
+  });
+
+  // 4. Live Verified Weekly Radar (18 real 2025-2026 examples in 2 modes!)
+  const RADAR_MODES = {
+    hyperboloid: {
+      hint: 'ДНК Hyperboloid: footwork/160 BPM, breakcore, dariacore, baile × UKG, панафриканский бас',
+      data: {
+        curators: [
+          {
+            id: 'hc1',
+            title: 'Weirdrum Records',
+            region: 'Россия · IDM / Breakcore',
+            url: 'https://weirdrumrecords.bandcamp.com',
+            urlLabel: 'Bandcamp ↗',
+            meta: 'Независимый микро-лейбл · Сигнал: Bandcamp-релизы 2025–2026 + Choon Review (дек 2026)',
+            why: 'Близкий по звуковому коду к Hyperboloid локальный микро-лейбл (drill & bass, IDM, breakcore, future garage): плотная линейка свежих релизов syringeee (Silica Gel, авг 2026) и Ert (май–ноя 2026).'
+          },
+          {
+            id: 'hc2',
+            title: '2 STEP MAFIA BRASIL',
+            region: 'Сан-Паулу · Бразилия (LATAM)',
+            url: 'https://2stepmafiabrasil.bandcamp.com/album/2smbr-vol-1',
+            urlLabel: 'Bandcamp ↗',
+            meta: 'Клубный коллектив · Сигнал: компиляция 2SMBR VOL. 1 + фичер Bandcamp Daily (июль 2026)',
+            why: 'Кросс-культурный сплав байле-фанка, UK garage, 2-step и hardcore rave вокруг 6 бразильских продюсеров (CESRV, Cybass, lzr) — живой пример локального коллектива-лейбла Глобального Юга.'
+          },
+          {
+            id: 'hc3',
+            title: 'Lost Frog Productions',
+            region: 'Токио · Япония (Азия)',
+            url: 'https://lostfrog.bandcamp.com',
+            urlLabel: 'Bandcamp ↗',
+            meta: 'DIY нет-лейбл · Сигнал: 47 артистов на компиляции + WOMB на 700+ гостей + Pitchfork',
+            why: 'Главный хаб японской волны dariacore и hyperflip (куратор Харуо Исихара): 47 локальных продюсеров на CAR CRASH AND SIREN, солдаут-шоукейс в токийском WOMB и непрерывные релизы в 2025–2026.'
+          }
+        ],
+        scenes: [
+          {
+            id: 'hs1',
+            title: 'JPDH / Japanese Dariacore & Hyperflip',
+            region: 'Токио · Азия → глобальный онлайн',
+            url: 'https://pitchfork.com/thepitch/remember-jane-removers-mashup-genre-dariacore-its-blowing-up-in-japan-now/',
+            urlLabel: 'Pitchfork ↗',
+            meta: 'Микро-сцена · Слои: Bandcamp + офлайн-рейвы WOMB (Shibuya, 700+ человек)',
+            why: 'Сверхбыстрый интернет-мэшап из hyperpop, breakcore, Jersey club и gabber, переехавший из американского андеграунда в Японию и выросший в регулярные офлайн-рейвы Car Crash & Siren.'
+          },
+          {
+            id: 'hs2',
+            title: 'Beat Bruxaria / Funk Mandelão',
+            region: 'Сан-Паулу · LATAM → ЕС / Токио',
+            url: 'https://mixmag.net/feature/the-mix-073-dj-k-brazil-bruxaria-funk-mandelao-interview',
+            urlLabel: 'Mixmag ↗',
+            meta: 'Микро-сцена · Слои: Nyege Nyege Tapes + Mixmag (сент 2025) + вечеринки в Токио (март 2026)',
+            why: 'Тёмная, экстремально перегруженная мутация уличного бразильского funk mandelão (флагман DJ K): стыкуется с лефтфилд-техно и деконструированным клубом и уже собирает отдельные ночи в Европе и Японии.'
+          },
+          {
+            id: 'hs3',
+            title: 'New-Wave / Discord Footwork (160 BPM)',
+            region: 'Глобальная · США / Мексика / UK / Азия',
+            url: 'https://daily.bandcamp.com/lists/new-footwork-album-guide',
+            urlLabel: 'Bandcamp Daily ↗',
+            meta: 'Микро-сцена · Слои: Discord-коллективы + Bandcamp Daily Guide (янв 2026)',
+            why: 'Новое поколение 160 BPM футворка и джука (username, repair kit, sn3smao, auntie), скрещивающее чикагский канон с bubblegum bass, chiptune и андеграунд-рэпом напрямую внутри DIY Discord-комьюнити.'
+          }
+        ],
+        artists: [
+          {
+            id: 'ha1',
+            title: 'Samotek',
+            region: 'Москва · РФ / 160 BPM Footwork',
+            url: 'https://www.defrostatica.com/desa032/',
+            urlLabel: 'Defrostatica ↗',
+            meta: 'Релиз Way Back 4 U (фев 2026, мастеринг A.Fruit) + Eureka (сент 2026)',
+            why: 'Московский продюсер на стыке hybrid-footwork, 160 BPM jungle и halftime: выпустился на немецком Defrostatica с лондонской вокалисткой Utelka, собрал фидбэк SWU Radio Bristol и Tailor Jae.'
+          },
+          {
+            id: 'ha2',
+            title: 'Chunky Strapz',
+            region: 'Уэст-Йоркшир · UK / Juke & Acid',
+            url: 'https://hooversoundrecordings.bandcamp.com/album/horseplay-1',
+            urlLabel: 'Bandcamp ↗',
+            meta: 'Дебют Horseplay EP (Hooversound, март 2026) · RA Best New Music',
+            why: 'Сырой высокооктановый 160 BPM juke/footwork/acid на лондонском Hooversound Recordings — с первого же релиза попал в Resident Advisor Best New Music как «новый международный авангард футворка».'
+          },
+          {
+            id: 'ha3',
+            title: 'Guedra Guedra',
+            region: 'Марракеш · Марокко (Африка)',
+            url: 'https://djmag.com/features/six-emerging-artists-you-need-hear-october-2025',
+            urlLabel: 'DJ Mag ↗',
+            meta: 'Альбом MUTANT (Smuggler’s Way, авг 2025) · DJ Mag Emerging Artists (окт 2025)',
+            why: 'Абделлах Хассак соединяет панафриканскую перкуссию, аналоговые синты и драм-машины в клубный афрофутуризм — один из самых заметных новых голосов североафриканского бас-андеграунда.'
+          }
+        ]
+      }
+    },
+    global: {
+      hint: 'Широкий глобальный срез: 3-Step, Mexican reggaeton, #schranz, кассетный DIY, найробийский хип-хоп',
+      data: {
+        curators: [
+          {
+            id: 'c1',
+            title: 'Forever Clique',
+            region: 'Найроби, Кения · Африка',
+            url: 'https://foreverclique.bandcamp.com',
+            urlLabel: 'Bandcamp ↗',
+            meta: 'Микро-лейбл и коллектив · Сигнал: Bandcamp-дропы окт 2025 и июль 2026',
+            why: 'Независимый коллектив из Найроби (Sora Foreverr и Slumberlandd) на стыке андеграундного хип-хопа и альтернативы — регулярные свежие релизы вне мейнстримных дистрибьюторов.'
+          },
+          {
+            id: 'c2',
+            title: 'Личная Звукозапись',
+            region: 'Москва · РФ / СНГ',
+            url: 'https://t.me/s/lichnaya_zvukozapis',
+            urlLabel: 'Telegram ↗',
+            meta: 'DIY кассетный микро-лейбл (осн. 2025) · Сигнал: Telegram + Bandcamp + KURS Radio',
+            why: 'Сырой электронный андеграунд-лейбл (основан Fama87 в 2025): минимальный мастеринг, кассетные релизы (moevse, Peregruzzz) и попадание в Tapehood на KURS Radio в ноябре 2026.'
+          },
+          {
+            id: 'c3',
+            title: 'Kaputt.wav',
+            region: 'Богота, Колумбия · LATAM',
+            url: 'https://kaputtwav.bandcamp.com',
+            urlLabel: 'Bandcamp ↗',
+            meta: 'Клубный микро-лейбл · Сигнал: офлайн-клуб Club Kaputt + Bandcamp',
+            why: 'Андеграундный электронный лейбл, выросший напрямую из культового боготского Club Kaputt — классический пример «человека/площадки-лейбла», связывающего локальную сцену с глобальным рынком.'
+          }
+        ],
+        scenes: [
+          {
+            id: 's1',
+            title: '3-Step (ЮАР)',
+            region: 'Йоханнесбург · Африка → мир',
+            url: 'https://ra.co/features/4395',
+            urlLabel: 'RA Feature ↗',
+            meta: 'Микро-сцена · Слои: Resident Advisor + локальные DJ-сеты (Лондон, Париж, NYC)',
+            why: 'Синкопированная мутация южноафриканского хауса (пионер Thakzin): трёхдольная бочка + саб-бас amapiano + Afro-tech и broken beat — быстро перетекает из клубов ЮАР на глобальные танцполы.'
+          },
+          {
+            id: 's2',
+            title: 'Mexican Reggaeton / #chugg',
+            region: 'Мехико · LATAM → США',
+            url: 'https://soundcloud.com/music-intelligence-report/scenes-to-watch',
+            urlLabel: 'SoundCloud Report ↗',
+            meta: 'Ускорение: +81% YoY · Слои: SoundCloud + коллектив La Obsesión Factory',
+            why: 'Gen Z мексиканский андеграунд (Doony Graff, EZYA, Alanis Yuki), скрестивший перрео с US plugg — 78% аудитории Gen Z, прослушивания в США удвоились без крупных лейбловых бюджетов.'
+          },
+          {
+            id: 's3',
+            title: 'Hard Techno / #schranz Revival',
+            region: 'Германия / ЕС · Европа',
+            url: 'https://soundcloud.com/music-intelligence-report',
+            urlLabel: 'SoundCloud Report ↗',
+            meta: 'Ускорение: #schranz +83% YoY · Слои: SoundCloud + клубные сеты (150+ BPM)',
+            why: 'Возвращение немецкого хард-техно 90-х с перегруженной бочкой (Cloudy, Fabitekk): электроника превысила треть всех загрузок на SoundCloud, а #DJset выросли на +39%.'
+          }
+        ],
+        artists: [
+          {
+            id: 'a1',
+            title: 'Odd Okoddo & Ogoya Nengo',
+            region: 'Найроби, Кения · Африка',
+            url: 'https://oddokoddoogoyanengo.bandcamp.com/album/palagoma',
+            urlLabel: 'Слушать на Bandcamp ↗',
+            meta: 'Релиз Palagoma (июнь 2026) · Дебют микро-лейбла From Cool Waters',
+            why: 'Кенийская электроакустика, объединившая коллаборатора Nyege Nyege Свена Качирека, мастера додо Олита Ратего и 83-летнюю фолк-вокалистку Огойю Ненго — живой кросс-сигнал Bandcamp и кураторов.'
+          },
+          {
+            id: 'a2',
+            title: 'Enginedriver',
+            region: 'РФ · Дарк-электро / EBM',
+            url: 'https://russiandarkcommunity.bandcamp.com/track/hold-the-line',
+            urlLabel: 'Слушать на Bandcamp ↗',
+            meta: 'Сигнал: Bandcamp + TG @enginedrivermusic + кросс-релиз РФ/Мексика',
+            why: 'Трек Hold the Line (вокальные сэмплы + реальные DTMF-тоны телефона) возглавил компиляцию Dark Toxic X-MAS 2025 — совместный релиз Russian Dark Community и мексиканского Alterno Magazine.'
+          },
+          {
+            id: 'a3',
+            title: 'fakemink',
+            region: 'Восточный Лондон · UK',
+            url: 'https://soundcloud.com/fakemink',
+            urlLabel: 'SoundCloud ↗',
+            meta: 'Эталонный кейс траектории: DIY SoundCloud → Coachella (апр 2026)',
+            why: 'Пример того, зачем нужен pre-DSP радар: вырос со ~100 DIY-загрузок на SoundCloud (UK underground rap +300%) до виральных треков 2025, ко-сайна Drake на Wireless и Gobi Stage Coachella в 2026.'
+          }
+        ]
+      }
+    }
+  };
+
+  const votes = {};
+  let currentMode = 'hyperboloid';
+  let currentRTab = 'curators';
+  const radarItems = document.getElementById('radarItems');
+  const radarLog = document.getElementById('radarLog');
+  const modeHint = document.getElementById('modeHint');
+  const modeBtns = Array.from(document.querySelectorAll('.mode-btn[data-mode]'));
+  const radarTabs = Array.from(document.querySelectorAll('.radar-tab[data-rtab]'));
+
+  function flashLog() {
+    radarLog.classList.remove('flash');
+    void radarLog.offsetWidth;
+    radarLog.classList.add('flash');
+  }
+
+  function renderRadar() {
+    const modeObj = RADAR_MODES[currentMode] || RADAR_MODES.hyperboloid;
+    if (modeHint) modeHint.textContent = modeObj.hint;
+    const list = modeObj.data[currentRTab] || [];
+    radarItems.innerHTML = list.map(function (item) {
+      const v = votes[item.id] || '';
+      return (
+        '<div class="radar-item">' +
+          '<div>' +
+            '<div class="radar-item-top">' +
+              '<span class="radar-item-title">' + item.title + '</span>' +
+              '<span class="pill">' + item.region + '</span>' +
+              '<a class="radar-link" href="' + item.url + '" target="_blank" rel="noopener">' + item.urlLabel + '</a>' +
+            '</div>' +
+            '<div class="radar-item-meta">' + item.meta + '</div>' +
+            '<div class="radar-item-why">' + item.why + '</div>' +
+          '</div>' +
+          '<div class="vote-group">' +
+            '<button class="vote-btn' + (v === 'fire' ? ' chosen' : '') + '" data-id="' + item.id + '" data-v="fire">Огонь</button>' +
+            '<button class="vote-btn' + (v === 'watch' ? ' chosen' : '') + '" data-id="' + item.id + '" data-v="watch">Следить</button>' +
+            '<button class="vote-btn' + (v === 'miss' ? ' chosen miss' : '') + '" data-id="' + item.id + '" data-v="miss">Мимо</button>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    radarItems.querySelectorAll('.vote-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const id = btn.dataset.id;
+        const val = btn.dataset.v;
+        votes[id] = val;
+        if (val === 'fire') {
+          radarLog.textContent = '✓ Вес источника и связанных кураторов повышен (+15%). Карточка добавлена в шорт-лист фонда.';
+        } else if (val === 'watch') {
+          radarLog.textContent = '✓ Карточка поставлена на 30-дневный трекинг ускорения (алерты при переходе в новый слой).';
+        } else {
+          radarLog.textContent = '✓ Вес данного источника понижен (−10%) для фильтрации похожего шума в следующем выпуске.';
+        }
+        flashLog();
+        renderRadar();
+        applyTypography(radarLog);
+      });
+    });
+    applyTypography(radarItems);
+    if (modeHint) applyTypography(modeHint);
+  }
+
+  modeBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const m = btn.dataset.mode;
+      if (!RADAR_MODES[m] || m === currentMode) return;
+      currentMode = m;
+      modeBtns.forEach(function (b) {
+        const active = b === btn;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      renderRadar();
+    });
+  });
+
+  radarTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      currentRTab = tab.dataset.rtab;
+      radarTabs.forEach(function (t) {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      renderRadar();
+    });
+  });
+
+  // 5. Scroll-triggered subtle reveals via Web Animations API (never leaves blank voids)
+  const revealNodes = Array.from(document.querySelectorAll(
+    '.card, .layer-row, .trap-card, .diagram-box, .radar-shell, .region-panel, .formula-bar'
+  ));
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        if (window.scrollY > 24 && typeof entry.target.animate === 'function') {
+          entry.target.animate(
+            [
+              { opacity: 0.18, transform: 'translateY(14px)' },
+              { opacity: 1, transform: 'translateY(0)' }
+            ],
+            { duration: 480, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+          );
+        }
+      });
+    }, { threshold: 0.08 });
+    revealNodes.forEach(function (el) { io.observe(el); });
+  }
+
+  renderRadar();
+  applyTypography(document.body);
+})();
+</script>
+</body>
+</html>
