@@ -241,6 +241,26 @@ h3 {
 }
 .link-subtle:hover { color: var(--mint); border-color: var(--mint); }
 
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 4px;
+  border: 1px solid var(--rule-strong);
+  background: rgba(255, 255, 255, 0.025);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: border-color 180ms ease, color 180ms ease, background 180ms ease;
+}
+.btn-ghost:hover {
+  border-color: var(--mint);
+  color: var(--mint);
+  background: var(--mint-soft);
+}
+
 /* Editorial Stat Strip (hairlines only, no boxes) */
 .stat-strip {
   display: grid;
@@ -295,6 +315,442 @@ h3 {
 }
 .svg-wrap { width: 100%; overflow: hidden; }
 .svg-wrap svg { display: block; width: 100%; height: auto; }
+
+/* Responsive Infographics System (Horizontal on Desktop -> Vertical on Mobile) */
+.infog-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+/* 1. Entry Window Timeline */
+.ew-zone {
+  border-radius: 6px;
+  padding: 18px 18px 20px;
+  position: relative;
+}
+.ew-zone.scout {
+  background: rgba(52, 229, 162, 0.045);
+  border: 1px dashed rgba(52, 229, 162, 0.48);
+}
+.ew-zone.major {
+  background: rgba(255, 77, 46, 0.045);
+  border: 1px solid rgba(255, 77, 46, 0.4);
+}
+.ew-zone-tag {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.ew-zone.scout .ew-zone-tag { color: var(--mint); }
+.ew-zone.major .ew-zone-tag { color: var(--accent); }
+.ew-zone-sub {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 4px;
+  margin-bottom: 18px;
+}
+.ew-nodes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  position: relative;
+}
+.ew-zone.major .ew-nodes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ew-nodes::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 7px;
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.ew-node {
+  position: relative;
+  padding-top: 22px;
+  min-width: 0;
+}
+.ew-dot {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+.ew-zone.scout .ew-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--mint);
+  opacity: 0;
+  animation: radarPulse 2.6s var(--ease) infinite;
+}
+.ew-node:nth-child(2) .ew-dot::after { animation-delay: 0.7s; }
+.ew-node:nth-child(3) .ew-dot::after { animation-delay: 1.4s; }
+.ew-zone.major .ew-dot { background: var(--accent); }
+.ew-time {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.ew-lbl {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+  margin-top: 3px;
+}
+
+/* 2. Market 2D White-Space Matrix */
+.matrix-wrap {
+  margin-top: 34px;
+  padding: 24px 0 8px;
+  border-top: 1px solid var(--rule);
+}
+.matrix-board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+.mx-quad {
+  border-radius: 6px;
+  padding: 18px;
+  border: 1px solid var(--rule);
+  background: rgba(255, 255, 255, 0.015);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 146px;
+}
+.mx-quad.target {
+  border: 1.5px solid var(--mint);
+  background: rgba(52, 229, 162, 0.055);
+}
+.mx-quad.crowded {
+  border-color: rgba(255, 77, 46, 0.35);
+  background: rgba(255, 77, 46, 0.035);
+}
+.mx-axis {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+.mx-quad.target .mx-axis { color: var(--mint); }
+.mx-quad.crowded .mx-axis { color: var(--accent); }
+.mx-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--rule);
+  color: var(--ink-soft);
+}
+.mx-chip.hero-chip {
+  background: rgba(52, 229, 162, 0.14);
+  border-color: rgba(52, 229, 162, 0.55);
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 600;
+}
+.mx-chip.hero-chip::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  animation: liveBlink 1.8s ease-in-out infinite;
+}
+.mx-note {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+/* 3. Interactive Regional Signal Cascade */
+.cascade-box {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+}
+.cascade-head {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+.cascade-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.cascade-step {
+  position: relative;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 14px 14px 15px;
+  min-width: 0;
+}
+.cascade-step.hot {
+  border-color: rgba(52, 229, 162, 0.45);
+  background: rgba(52, 229, 162, 0.045);
+}
+.cascade-step.dsp {
+  border-color: rgba(255, 77, 46, 0.35);
+  background: rgba(255, 77, 46, 0.035);
+}
+.cascade-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--mint);
+  margin-bottom: 5px;
+}
+.cascade-step.dsp .cascade-num { color: var(--accent); }
+.cascade-title {
+  font-family: var(--display);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.cascade-desc {
+  font-size: 13px;
+  line-height: 1.42;
+  color: var(--ink-soft);
+  margin-top: 5px;
+}
+
+/* 4. Reverse Early-Spotter Graph (Horizontal Desktop -> Vertical Mobile) */
+.rev-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr) 36px minmax(0, 0.9fr);
+  gap: 10px;
+  align-items: center;
+}
+.rev-col {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.rev-col-head {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+.rev-col-head.mint { color: var(--mint); }
+.rev-col-head.accent { color: var(--accent); }
+.rev-card {
+  border-radius: 5px;
+  padding: 12px 14px;
+  background: #121217;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.rev-card.mint {
+  background: rgba(52, 229, 162, 0.055);
+  border-color: rgba(52, 229, 162, 0.45);
+}
+.rev-card-title {
+  font-family: var(--display);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.rev-card-sub {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  margin-top: 3px;
+}
+.rev-card.mint .rev-card-sub { color: var(--mint); }
+.rev-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mint);
+  font-family: var(--mono);
+  font-size: 18px;
+  user-select: none;
+}
+.rev-arrow.hot { color: var(--accent); }
+.rev-arrow .arr-v { display: none; }
+.rev-result {
+  border-radius: 6px;
+  padding: 20px 18px;
+  background: rgba(255, 77, 46, 0.085);
+  border: 1.5px solid var(--accent);
+}
+.rev-result-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+.rev-result-title {
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 6px;
+}
+.rev-result-desc {
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--ink-soft);
+  margin-top: 8px;
+}
+.rev-result-status {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--mint);
+  margin-top: 12px;
+}
+
+/* 5. Dataset v0.1 Visual Funnel + Cross-Region Bridge */
+.ds-funnel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+.ds-step {
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 16px;
+  min-width: 0;
+}
+.ds-step.highlight {
+  border-color: rgba(52, 229, 162, 0.48);
+  background: rgba(52, 229, 162, 0.05);
+}
+.ds-num {
+  font-family: var(--display);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ds-step.highlight .ds-num { color: var(--mint); }
+.ds-label {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-soft);
+  margin-top: 6px;
+}
+.ds-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  margin-top: 12px;
+  overflow: hidden;
+}
+.ds-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.ds-step.highlight .ds-bar > span { background: var(--mint); }
+
+.bridge-strip {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: rgba(255, 255, 255, 0.018);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.bridge-item { min-width: 0; }
+.bridge-who {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--mint);
+}
+.bridge-route {
+  font-size: 13.5px;
+  color: var(--ink);
+  margin-top: 4px;
+  line-height: 1.45;
+}
+
+/* 6. AI-Slop Shield Pipeline Funnel */
+.shield-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 26px minmax(0, 1fr) 26px minmax(0, 1fr) 26px minmax(0, 1fr);
+  gap: 8px;
+  align-items: stretch;
+  margin-top: 14px;
+}
+.shield-card {
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 15px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.shield-card.in-noise {
+  border-color: rgba(255, 77, 46, 0.42);
+  background: rgba(255, 77, 46, 0.045);
+}
+.shield-card.out-clean {
+  border-color: rgba(52, 229, 162, 0.52);
+  background: rgba(52, 229, 162, 0.055);
+}
+.shield-tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.shield-card.in-noise .shield-tag { color: var(--accent); }
+.shield-card.out-clean .shield-tag { color: var(--mint); }
+.shield-val {
+  font-family: var(--display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.shield-desc {
+  font-size: 12.8px;
+  line-height: 1.42;
+  color: var(--ink-soft);
+}
 
 /* Radar: Editorial Ledger (no nested cards, no pills) */
 .radar-controls {
@@ -868,9 +1324,27 @@ footer {
   .stat-strip,
   .region-spread,
   .formula-split,
-  .budget-split {
+  .budget-split,
+  .infog-grid-2,
+  .bridge-strip {
     grid-template-columns: 1fr;
   }
+  .cascade-flow,
+  .ds-funnel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rev-flow {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .rev-arrow .arr-h { display: none; }
+  .rev-arrow .arr-v { display: inline; }
+  .shield-flow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .shield-flow .arr-h { display: none; }
+  .shield-flow .arr-v { display: inline; }
   .traps-grid,
   .mvp-grid {
     grid-template-columns: 1fr;
@@ -898,6 +1372,38 @@ footer {
   .mode-btn { font-size: 14.5px; }
   .region-tabs { gap: 16px; }
   .tab-btn { font-size: 14.5px; }
+
+  /* Mobile vertical timeline for Entry Window */
+  .ew-nodes,
+  .ew-zone.major .ew-nodes {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-left: 24px;
+  }
+  .ew-nodes::before {
+    left: 5px;
+    right: auto;
+    top: 4px;
+    bottom: 6px;
+    width: 1.5px;
+    height: auto;
+  }
+  .ew-node {
+    padding-top: 0;
+  }
+  .ew-dot {
+    left: -24px;
+    top: 4px;
+  }
+  .ew-time { font-size: 14px; }
+  .ew-lbl { font-size: 13.5px; }
+
+  .matrix-board,
+  .cascade-flow,
+  .ds-funnel {
+    grid-template-columns: 1fr;
+  }
+  .mx-quad { min-height: auto; }
 }
 </style>
 </head>
@@ -959,46 +1465,50 @@ footer {
         </div>
       </div>
 
-      <!-- SVG DIAGRAM 1: ENTRY WINDOW TIMELINE -->
+      <!-- RESPONSIVE DIAGRAM 1: ENTRY WINDOW TIMELINE -->
       <div class="diagram-block">
         <div class="diagram-head">
           <div class="diagram-title">Окно входа: где ловит Hyperboloid AI Scout vs классический A&amp;R</div>
           <div class="diagram-sub">Месяцы до попадания сцены в чарты DSP</div>
         </div>
-        <div class="svg-wrap">
-          <svg viewBox="0 0 960 190" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема окна входа за 6–18 месяцев до Spotify">
-            <line x1="20" y1="106" x2="940" y2="106" stroke="rgba(255,255,255,0.2)" stroke-width="1.5"/>
-            <rect class="svg-zone-dash" x="28" y="22" width="492" height="146" rx="4" fill="rgba(52,229,162,0.04)" stroke="rgba(52,229,162,0.45)" stroke-dasharray="5 5"/>
-            <text x="46" y="46" fill="#34e5a2" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="500">ЗОНА HYPERBOLOID AI SCOUT (Т-18 → Т-6 МЕС.)</text>
-            <text x="46" y="65" fill="#b5b5bf" font-family="Golos Text, sans-serif" font-size="12.5">Низкая цена входа · Pre-DSP демки · Локальные кураторы · «Люди-лейблы»</text>
-
-            <rect x="545" y="22" width="387" height="146" rx="4" fill="rgba(255,77,46,0.04)" stroke="rgba(255,77,46,0.38)"/>
-            <text x="563" y="46" fill="#ff4d2e" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="500">ЗОНА CHARTMETRIC / AIDAR / МЕЙДЖОРОВ</text>
-            <text x="563" y="65" fill="#b5b5bf" font-family="Golos Text, sans-serif" font-size="12.5">Артист уже в Spotify и чартах · Конкуренция и высокий чек</text>
-
-            <circle class="svg-ping" cx="95" cy="106" r="9" fill="none" stroke="#34e5a2" stroke-width="1.5"/>
-            <circle cx="95" cy="106" r="6" fill="#34e5a2"/>
-            <text x="95" y="132" text-anchor="middle" fill="#f3f3ef" font-family="JetBrains Mono, monospace" font-size="11.5">Т-18 мес.</text>
-            <text x="95" y="150" text-anchor="middle" fill="#767682" font-family="Golos Text, sans-serif" font-size="11.5">Демки SC / Bandcamp</text>
-
-            <circle class="svg-ping d2" cx="275" cy="106" r="9" fill="none" stroke="#34e5a2" stroke-width="1.5"/>
-            <circle cx="275" cy="106" r="6" fill="#34e5a2"/>
-            <text x="275" y="132" text-anchor="middle" fill="#f3f3ef" font-family="JetBrains Mono, monospace" font-size="11.5">Т-12 мес.</text>
-            <text x="275" y="150" text-anchor="middle" fill="#767682" font-family="Golos Text, sans-serif" font-size="11.5">TG / Audiomack / 3 фита</text>
-
-            <circle class="svg-ping d3" cx="455" cy="106" r="9" fill="none" stroke="#34e5a2" stroke-width="1.5"/>
-            <circle cx="455" cy="106" r="6" fill="#34e5a2"/>
-            <text x="455" y="132" text-anchor="middle" fill="#f3f3ef" font-family="JetBrains Mono, monospace" font-size="11.5">Т-6 мес.</text>
-            <text x="455" y="150" text-anchor="middle" fill="#767682" font-family="Golos Text, sans-serif" font-size="11.5">TikTok velocity / RA</text>
-
-            <circle cx="655" cy="106" r="6" fill="#ff4d2e"/>
-            <text x="655" y="132" text-anchor="middle" fill="#f3f3ef" font-family="JetBrains Mono, monospace" font-size="11.5">Т-2 мес.</text>
-            <text x="655" y="150" text-anchor="middle" fill="#767682" font-family="Golos Text, sans-serif" font-size="11.5">Первые плейлисты DSP</text>
-
-            <circle cx="845" cy="106" r="6" fill="#ff4d2e"/>
-            <text x="845" y="132" text-anchor="middle" fill="#f3f3ef" font-family="JetBrains Mono, monospace" font-size="11.5">Т-0 (пик)</text>
-            <text x="845" y="150" text-anchor="middle" fill="#767682" font-family="Golos Text, sans-serif" font-size="11.5">Чарты и аукцион лейблов</text>
-          </svg>
+        <div class="infog-grid-2" role="region" aria-label="Схема окна входа за 6–18 месяцев до Spotify">
+          <div class="ew-zone scout">
+            <div class="ew-zone-tag">Зона Hyperboloid AI Scout (Т-18 → Т-6 мес.)</div>
+            <div class="ew-zone-sub">Низкая цена входа · Pre-DSP демки · Локальные кураторы · «Люди-лейблы»</div>
+            <div class="ew-nodes">
+              <div class="ew-node">
+                <span class="ew-dot" aria-hidden="true"></span>
+                <div class="ew-time">Т-18 мес.</div>
+                <div class="ew-lbl">Демки SC / Bandcamp</div>
+              </div>
+              <div class="ew-node">
+                <span class="ew-dot" aria-hidden="true"></span>
+                <div class="ew-time">Т-12 мес.</div>
+                <div class="ew-lbl">TG / Audiomack / 3 фита</div>
+              </div>
+              <div class="ew-node">
+                <span class="ew-dot" aria-hidden="true"></span>
+                <div class="ew-time">Т-6 мес.</div>
+                <div class="ew-lbl">TikTok velocity / RA</div>
+              </div>
+            </div>
+          </div>
+          <div class="ew-zone major">
+            <div class="ew-zone-tag">Зона Chartmetric / AIDAR / мейджоров</div>
+            <div class="ew-zone-sub">Артист уже в Spotify и чартах · Конкуренция и высокий чек</div>
+            <div class="ew-nodes">
+              <div class="ew-node">
+                <span class="ew-dot" aria-hidden="true"></span>
+                <div class="ew-time">Т-2 мес.</div>
+                <div class="ew-lbl">Первые плейлисты DSP</div>
+              </div>
+              <div class="ew-node">
+                <span class="ew-dot" aria-hidden="true"></span>
+                <div class="ew-time">Т-0 (пик)</div>
+                <div class="ew-lbl">Чарты и аукцион лейблов</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1044,6 +1554,50 @@ footer {
       <p class="lead">
         В 2025–2026 гг. лидеры рынка добавили MCP-серверы и AI-чат, но модель осталась прежней: <strong>поиск по артистам, которые уже вышли на DSP</strong>. Андеграунд в Африке, РФ и LATAM живёт на других площадках за месяцы до Spotify.
       </p>
+
+      <div class="matrix-wrap">
+        <div class="diagram-head">
+          <div class="diagram-title">Карта рынка A&amp;R 2026: где скопились конкуренты и где белое пятно</div>
+          <div class="diagram-sub">Оси: стадия сигнала (Pre-DSP ↔ DSP) × объект поиска (артисты ↔ сцены и люди-лейблы)</div>
+        </div>
+        <div class="matrix-board" role="region" aria-label="2D-карта позиционирования A&R-инструментов">
+          <div class="mx-quad target">
+            <div class="mx-axis">Pre-DSP · Сцены и «люди-лейблы»</div>
+            <div class="mx-chips">
+              <span class="mx-chip hero-chip">Hyperboloid AI Scout</span>
+            </div>
+            <div class="mx-note">Свободная ниша: кросс-региональный граф кураторов, локальные площадки до Spotify и антифрод AI-слопа.</div>
+          </div>
+          <div class="mx-quad">
+            <div class="mx-axis">DSP-каталоги · Аналитика рынков</div>
+            <div class="mx-chips">
+              <span class="mx-chip">Luminate</span>
+              <span class="mx-chip">MIDiA</span>
+            </div>
+            <div class="mx-note">Фиксируют уже состоявшиеся тренды и макро-отчёты с задержкой на месяцы.</div>
+          </div>
+          <div class="mx-quad">
+            <div class="mx-axis">Pre-DSP · Ручной поиск одиночек</div>
+            <div class="mx-chips">
+              <span class="mx-chip">Ручной ресёрч A&amp;R</span>
+              <span class="mx-chip">Локальные чаты</span>
+            </div>
+            <div class="mx-note">Не масштабируется за пределы 1–2 городов и личной записной книжки скаута.</div>
+          </div>
+          <div class="mx-quad crowded">
+            <div class="mx-axis">DSP (≥1 релиз) · Поиск по артистам</div>
+            <div class="mx-chips">
+              <span class="mx-chip">Chartmetric</span>
+              <span class="mx-chip">Soundcharts</span>
+              <span class="mx-chip">Viberate</span>
+              <span class="mx-chip">AIDAR</span>
+              <span class="mx-chip">Cyanite</span>
+              <span class="mx-chip">Songstats</span>
+            </div>
+            <div class="mx-note">Все ключевые SaaS рынка толкаются здесь — когда артист уже на Spotify и цена входа выросла.</div>
+          </div>
+        </div>
+      </div>
 
       <div class="sota-table" role="table" aria-label="Сравнение A&R-платформ 2026">
         <div class="sota-row head" role="row">
@@ -1126,6 +1680,33 @@ footer {
           </div>
         </div>
       </div>
+
+      <!-- INTERACTIVE REGIONAL SIGNAL CASCADE -->
+      <div class="cascade-box">
+        <div class="cascade-head" id="regCascadeHead">Маршрут сигнала · Африка (как трек проходит от демки до мейнстрима)</div>
+        <div class="cascade-flow" id="regCascade">
+          <div class="cascade-step hot">
+            <div class="cascade-num">01 · ЗАРОЖДЕНИЕ</div>
+            <div class="cascade-title">WhatsApp и Audiomack</div>
+            <div class="cascade-desc">Фристайлы, сырые микстейпы и локальные демки до дистрибьюторов</div>
+          </div>
+          <div class="cascade-step hot">
+            <div class="cascade-num">02 · КУРАТОРЫ</div>
+            <div class="cascade-title">Правило 3 фитов</div>
+            <div class="cascade-desc">Локальные DJ-коллективы и продюсеры зовут новичка на совместки</div>
+          </div>
+          <div class="cascade-step">
+            <div class="cascade-num">03 · УСКОРЕНИЕ</div>
+            <div class="cascade-title">TikTok 15-сек + Boomplay</div>
+            <div class="cascade-desc">Всплеск поиска по сниппету и офлайн-загрузок в регионе</div>
+          </div>
+          <div class="cascade-step dsp">
+            <div class="cascade-num">04 · МЕЙНСТРИМ</div>
+            <div class="cascade-title">Spotify диаспоры</div>
+            <div class="cascade-desc">Трек долетает до Лондона и США — здесь его видят мейджоры</div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1142,52 +1723,58 @@ footer {
           <div class="diagram-title">Обратный граф ранних касаний (Reverse Early-Spotter Graph)</div>
           <div class="diagram-sub">От выстреливших артистов назад к кураторам и микро-лейблам</div>
         </div>
-        <div class="svg-wrap">
-          <svg viewBox="0 0 960 265" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема обратного графа поиска людей-лейблов">
-            <path class="svg-flow" d="M 275 72 C 350 72, 360 66, 435 66" stroke="#34e5a2" stroke-width="1.8" stroke-opacity="0.8"/>
-            <path class="svg-flow" d="M 275 72 C 350 72, 360 132, 435 132" stroke="#34e5a2" stroke-width="1.5" stroke-opacity="0.45"/>
-            <path class="svg-flow" d="M 275 132 C 350 132, 360 132, 435 132" stroke="#34e5a2" stroke-width="1.8" stroke-opacity="0.8"/>
-            <path class="svg-flow" d="M 275 132 C 350 132, 360 198, 435 198" stroke="#34e5a2" stroke-width="1.5" stroke-opacity="0.45"/>
-            <path class="svg-flow" d="M 275 198 C 350 198, 360 198, 435 198" stroke="#34e5a2" stroke-width="1.8" stroke-opacity="0.8"/>
+        <div class="rev-flow" role="region" aria-label="Схема обратного графа поиска людей-лейблов">
+          <div class="rev-col">
+            <div class="rev-col-head">01 · Выстрелившие (12–24 мес.)</div>
+            <div class="rev-card">
+              <div class="rev-card-title">Артист A (1M+ стримов)</div>
+              <div class="rev-card-sub">откат таймлайна на Т-12 мес.</div>
+            </div>
+            <div class="rev-card">
+              <div class="rev-card-title">Артист B (Coachella / чарт)</div>
+              <div class="rev-card-sub">откат таймлайна на Т-9 мес.</div>
+            </div>
+            <div class="rev-card">
+              <div class="rev-card-title">Артист C («Искра» / лейбл)</div>
+              <div class="rev-card-sub">откат таймлайна на Т-14 мес.</div>
+            </div>
+          </div>
 
-            <path class="svg-flow-hot" d="M 655 66 C 705 66, 710 132, 745 132" stroke="#ff4d2e" stroke-width="2"/>
-            <path class="svg-flow-hot" d="M 655 132 L 745 132" stroke="#ff4d2e" stroke-width="2"/>
-            <path class="svg-flow-hot" d="M 655 198 C 705 198, 710 132, 745 132" stroke="#ff4d2e" stroke-width="2"/>
+          <div class="rev-arrow" aria-hidden="true">
+            <span class="arr-h">→</span>
+            <span class="arr-v">↓</span>
+          </div>
 
-            <text x="28" y="26" fill="#767682" font-family="JetBrains Mono, monospace" font-size="11">01 · ВЫСТРЕЛИВШИЕ (12–24 МЕС.)</text>
-            <rect x="28" y="46" width="247" height="48" rx="4" fill="#121217" stroke="rgba(255,255,255,0.2)"/>
-            <text x="44" y="67" fill="#f3f3ef" font-family="Onest, sans-serif" font-size="13.5" font-weight="600">Артист A (1M+ стримов)</text>
-            <text x="44" y="83" fill="#767682" font-family="JetBrains Mono, monospace" font-size="10.5">откат таймлайна на Т-12 мес.</text>
+          <div class="rev-col">
+            <div class="rev-col-head mint">02 · Ранние касания (кто первый?)</div>
+            <div class="rev-card mint">
+              <div class="rev-card-title">SC Liked By + Bandcamp</div>
+              <div class="rev-card-sub">первые покупки и репосты</div>
+            </div>
+            <div class="rev-card mint">
+              <div class="rev-card-title">TG / Audiomack / Фиты</div>
+              <div class="rev-card-sub">локальные кураторы и миксы</div>
+            </div>
+            <div class="rev-card mint">
+              <div class="rev-card-title">Лайн-апы RA и радио</div>
+              <div class="rev-card-sub">NTS / Rinse / клубные букеры</div>
+            </div>
+          </div>
 
-            <rect x="28" y="108" width="247" height="48" rx="4" fill="#121217" stroke="rgba(255,255,255,0.2)"/>
-            <text x="44" y="129" fill="#f3f3ef" font-family="Onest, sans-serif" font-size="13.5" font-weight="600">Артист B (Coachella / чарт)</text>
-            <text x="44" y="145" fill="#767682" font-family="JetBrains Mono, monospace" font-size="10.5">откат таймлайна на Т-9 мес.</text>
+          <div class="rev-arrow hot" aria-hidden="true">
+            <span class="arr-h">→</span>
+            <span class="arr-v">↓</span>
+          </div>
 
-            <rect x="28" y="170" width="247" height="48" rx="4" fill="#121217" stroke="rgba(255,255,255,0.2)"/>
-            <text x="44" y="191" fill="#f3f3ef" font-family="Onest, sans-serif" font-size="13.5" font-weight="600">Артист C («Искра» / лейбл)</text>
-            <text x="44" y="207" fill="#767682" font-family="JetBrains Mono, monospace" font-size="10.5">откат таймлайна на Т-14 мес.</text>
-
-            <text x="435" y="26" fill="#34e5a2" font-family="JetBrains Mono, monospace" font-size="11">02 · РАННИЕ КАСАНИЯ (КТО ПЕРВЫЙ?)</text>
-            <rect x="435" y="42" width="220" height="48" rx="4" fill="rgba(52,229,162,0.06)" stroke="rgba(52,229,162,0.45)"/>
-            <text x="451" y="63" fill="#f3f3ef" font-family="Golos Text, sans-serif" font-size="13" font-weight="600">SC Liked By + Bandcamp</text>
-            <text x="451" y="79" fill="#34e5a2" font-family="JetBrains Mono, monospace" font-size="10.5">первые покупки и репосты</text>
-
-            <rect x="435" y="108" width="220" height="48" rx="4" fill="rgba(52,229,162,0.06)" stroke="rgba(52,229,162,0.45)"/>
-            <text x="451" y="129" fill="#f3f3ef" font-family="Golos Text, sans-serif" font-size="13" font-weight="600">TG / Audiomack / Фиты</text>
-            <text x="451" y="145" fill="#34e5a2" font-family="JetBrains Mono, monospace" font-size="10.5">локальные кураторы и миксы</text>
-
-            <rect x="435" y="174" width="220" height="48" rx="4" fill="rgba(52,229,162,0.06)" stroke="rgba(52,229,162,0.45)"/>
-            <text x="451" y="195" fill="#f3f3ef" font-family="Golos Text, sans-serif" font-size="13" font-weight="600">Лайн-апы RA и радио</text>
-            <text x="451" y="211" fill="#34e5a2" font-family="JetBrains Mono, monospace" font-size="10.5">NTS / Rinse / клубные букеры</text>
-
-            <text x="745" y="26" fill="#ff4d2e" font-family="JetBrains Mono, monospace" font-size="11">03 · ПАЙПЛАЙН ФОНДА</text>
-            <rect x="745" y="64" width="190" height="136" rx="4" fill="rgba(255,77,46,0.09)" stroke="#ff4d2e" stroke-width="1.6"/>
-            <text x="763" y="96" fill="#ff4d2e" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">EARLY-SPOTTER</text>
-            <text x="763" y="122" fill="#f3f3ef" font-family="Onest, sans-serif" font-size="17" font-weight="600">«Человек-лейбл»</text>
-            <text x="763" y="146" fill="#b5b5bf" font-family="Golos Text, sans-serif" font-size="12.5">Доказанный Hit Rate</text>
-            <text x="763" y="164" fill="#b5b5bf" font-family="Golos Text, sans-serif" font-size="12.5">и доступ к сцене —</text>
-            <text x="763" y="182" fill="#34e5a2" font-family="JetBrains Mono, monospace" font-size="11.5">готов под капитал</text>
-          </svg>
+          <div class="rev-col">
+            <div class="rev-col-head accent">03 · Пайплайн фонда</div>
+            <div class="rev-result">
+              <div class="rev-result-tag">EARLY-SPOTTER</div>
+              <div class="rev-result-title">«Человек-лейбл»</div>
+              <div class="rev-result-desc">Доказанный Hit Rate и прямой доступ к зарождающейся сцене.</div>
+              <div class="rev-result-status">готов под капитал →</div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1210,6 +1797,45 @@ footer {
         <p class="lead" style="margin-top: 10px;">
           Разработчики часто просят готовый датасет до старта. Мы собрали рабочий срез v0.1 скриптом по 9 активным андеграунд-лейблам в эстетике Hyperboloid и публичному Telegram: <strong>48 релизов и сигналов, 1 234 реальных покупателя на Bandcamp, 1 938 рёбер графа</strong>. Из них <strong>94 человека</strong> купили релизы сразу на 2+ разных лейблах, а <strong>24 коллекционера</strong> пересекают 2+ региона мира.
         </p>
+
+        <!-- DATASET v0.1 VISUAL FUNNEL & CROSS-REGION BRIDGES -->
+        <div class="ds-funnel" role="region" aria-label="Воронка живого датасета v0.1">
+          <div class="ds-step">
+            <div class="ds-num">9 лейблов</div>
+            <div class="ds-label">5 регионов мира + Telegram ($0)</div>
+            <div class="ds-bar"><span style="width:100%"></span></div>
+          </div>
+          <div class="ds-step">
+            <div class="ds-num">48 релизов</div>
+            <div class="ds-label">Живые страницы с датами и тегами</div>
+            <div class="ds-bar"><span style="width:72%"></span></div>
+          </div>
+          <div class="ds-step">
+            <div class="ds-num">1 234</div>
+            <div class="ds-label">Реальных покупателя · 1 938 связей</div>
+            <div class="ds-bar"><span style="width:46%"></span></div>
+          </div>
+          <div class="ds-step highlight">
+            <div class="ds-num">94 → 24</div>
+            <div class="ds-label">Кросс-лейбл споттеров → 2+ региона</div>
+            <div class="ds-bar"><span style="width:24%"></span></div>
+          </div>
+        </div>
+
+        <div class="bridge-strip" aria-label="Примеры реальных кросс-региональных мостов в датасете">
+          <div class="bridge-item">
+            <div class="bridge-who">djbooga · 3 лейбла · 5 покупок</div>
+            <div class="bridge-route">Москва (Samotek) ↔ Лондон (Hooversound) ↔ Германия (Defrostatica)</div>
+          </div>
+          <div class="bridge-item">
+            <div class="bridge-who">bluesphere · 3 лейбла · 4 покупки</div>
+            <div class="bridge-route">Кампала (Hakuna Kulala / Nyege Nyege) ↔ Лондон (Hooversound)</div>
+          </div>
+          <div class="bridge-item">
+            <div class="bridge-who">tolis-theodoridis · 2 лейбла · 6 покупок</div>
+            <div class="bridge-route">Токио (Lost Frog) ↔ Москва (Samotek)</div>
+          </div>
+        </div>
 
         <div class="sota-table" role="table" aria-label="Топ-5 кросс-лейбловых коллекционеров из датасета v0.1">
           <div class="sota-row head" role="row">
@@ -1266,6 +1892,39 @@ footer {
       <p class="lead">
         Стыкуем готовые MCP-серверы 2026 года с дешёвыми региональными сборщиками, а собственную логику держим в графе кураторов и антифрод-щите.
       </p>
+
+      <!-- VISUAL FUNNEL: AI-SLOP SHIELD -->
+      <div class="diagram-block" style="margin-top: 32px;">
+        <div class="diagram-head">
+          <div class="diagram-title">Как система отсекает ~90 000 AI-треков в день до дайджеста</div>
+          <div class="diagram-sub">Воронка очистки сырого потока в 10–15 живых сигналов в неделю</div>
+        </div>
+        <div class="shield-flow" role="region" aria-label="Схема фильтрации AI-слопа и бот-ферм">
+          <div class="shield-card in-noise">
+            <div class="shield-tag">Вход · Сырой поток</div>
+            <div class="shield-val">Тысячи демок + AI-слоп</div>
+            <div class="shield-desc">SoundCloud, Bandcamp, Audiomack, TG, TikTok и поток бот-ферм</div>
+          </div>
+          <div class="rev-arrow" aria-hidden="true"><span class="arr-h">→</span><span class="arr-v">↓</span></div>
+          <div class="shield-card">
+            <div class="shield-tag">Фильтр 1 · Кросс-сигнал</div>
+            <div class="shield-val">Минимум 2 независимых слоя</div>
+            <div class="shield-desc">Одиночный всплеск стримов отбрасывается без подтверждения в другой среде</div>
+          </div>
+          <div class="rev-arrow" aria-hidden="true"><span class="arr-h">→</span><span class="arr-v">↓</span></div>
+          <div class="shield-card">
+            <div class="shield-tag">Фильтр 2 · Граф + Аудио</div>
+            <div class="shield-val">Живые кураторы и MERT/CLAP</div>
+            <div class="shield-desc">Покупки Bandcamp, фиты, лайн-апы RA и кластеризация по звуку</div>
+          </div>
+          <div class="rev-arrow hot" aria-hidden="true"><span class="arr-h">→</span><span class="arr-v">↓</span></div>
+          <div class="shield-card out-clean">
+            <div class="shield-tag">Выход · В радар фонда</div>
+            <div class="shield-val">10–15 чистых сигналов / нед.</div>
+            <div class="shield-desc">Дайджест в Telegram с кликами «Огонь / Следить / Мимо»</div>
+          </div>
+        </div>
+      </div>
 
       <div class="layers-list">
         <div class="layer-row">
@@ -1514,7 +2173,14 @@ footer {
       ],
       sources: 'Audiomack Trending, Boomplay, TikTok Sound Velocity (#GhanaTikTok / NG / ZA), YouTube (Кения/Восточная Африка), Bandcamp.',
       scenes: 'Afrobeats, 3-Step, Amapiano, Gqom, Alté, Asakaa (Гана), Gengetone / Arbantone / Nairobi Drill, Bongo, локальный хип-хоп и R&B.',
-      curators: 'Локальные DJ-коллективы, авторы микстейпов на Audiomack, независимые микро-лейблы (Найроби, Лагос, Аккра, Йоханнесбург).'
+      curators: 'Локальные DJ-коллективы, авторы микстейпов на Audiomack, независимые микро-лейблы (Найроби, Лагос, Аккра, Йоханнесбург).',
+      cascadeHead: 'Маршрут сигнала · Африка (как трек проходит от демки до мейнстрима)',
+      cascade: [
+        { cls: 'hot', num: '01 · ЗАРОЖДЕНИЕ', title: 'WhatsApp и Audiomack', desc: 'Фристайлы, сырые микстейпы и локальные демки до дистрибьюторов' },
+        { cls: 'hot', num: '02 · КУРАТОРЫ', title: 'Правило 3 фитов', desc: 'Локальные DJ-коллективы и продюсеры зовут новичка на совместки' },
+        { cls: '', num: '03 · УСКОРЕНИЕ', title: 'TikTok 15-сек + Boomplay', desc: 'Всплеск поиска по сниппету и офлайн-загрузок в регионе' },
+        { cls: 'dsp', num: '04 · МЕЙНСТРИМ', title: 'Spotify диаспоры', desc: 'Трек долетает до Лондона и США — здесь его видят мейджоры' }
+      ]
     },
     cis: {
       badge: 'Локальный андеграунд · SoundCloud + Telegram',
@@ -1526,7 +2192,14 @@ footer {
       ],
       sources: 'Telegram-каналы и чаты (Telethon), SoundCloud API, Яндекс Музыка «Нитро» / «Искра», VK Music «Новые имена», Bandcamp.',
       scenes: 'Пост-саундклауд рэп, гиперпоп, дарк-электро/EBM, инди-рок, кассетная электроника, локальные региональные сцены.',
-      curators: 'Авторы нишевых Telegram-каналов, независимые микро-лейблы (напр. «Личная Звукозапись»), букеры локальных шоукейсов.'
+      curators: 'Авторы нишевых Telegram-каналов, независимые микро-лейблы (напр. «Личная Звукозапись»), букеры локальных шоукейсов.',
+      cascadeHead: 'Маршрут сигнала · РФ и СНГ (от SoundCloud и Telegram до «Искры»)',
+      cascade: [
+        { cls: 'hot', num: '01 · ЗАРОЖДЕНИЕ', title: 'Демки SC и Bandcamp', desc: 'Неочищенные сэмплы, кассетные и DIY-релизы вне крупных DSP' },
+        { cls: 'hot', num: '02 · КУРАТОРЫ', title: 'Нишевые TG-каналы', desc: 'Посты локальных кураторов, компиляции микро-лейблов и радио KURS' },
+        { cls: '', num: '03 · УСКОРЕНИЕ', title: '«Нитро» и Reels / Shorts', desc: 'Подхват аудио-векторами (×22 стримов) и первые локальные шоукейсы' },
+        { cls: 'dsp', num: '04 · МЕЙНСТРИМ', title: '«Искра» и VK Чарт', desc: 'Выход на миллионную аудиторию, когда цена контракта уже выросла' }
+      ]
     },
     eu: {
       badge: 'Высокая плотность сцен · SoundCloud + Bandcamp + RA',
@@ -1538,7 +2211,14 @@ footer {
       ],
       sources: 'SoundCloud API, bandcamp-mcp (MIT), resident-advisor-scraper, треклисты NTS / Rinse / 1001Tracklists, Reddit.',
       scenes: 'UK underground rap, garage, minimal tech house, hard techno / #schranz, experimental indie, ambient, гибридная клубная сцена.',
-      curators: 'Резиденты независимого радио (NTS/Rinse), активные коллекционеры Bandcamp, владельцы микро-лейблов и букеры камерных клубов.'
+      curators: 'Резиденты независимого радио (NTS/Rinse), активные коллекционеры Bandcamp, владельцы микро-лейблов и букеры камерных клубов.',
+      cascadeHead: 'Маршрут сигнала · UK и Европа (от покупок Bandcamp к клубным лайн-апам)',
+      cascade: [
+        { cls: 'hot', num: '01 · ЗАРОЖДЕНИЕ', title: 'SC + Bandcamp релиз', desc: 'Первые живые покупки коллекционеров и Liked By плейлисты' },
+        { cls: 'hot', num: '02 · КУРАТОРЫ', title: 'Радио NTS и Rinse', desc: 'Попадание трека в эфиры резидентов и миксы микро-лейблов' },
+        { cls: '', num: '03 · УСКОРЕНИЕ', title: 'Клубы в Resident Advisor', desc: 'Первые офлайн-слоты в Лондоне и Берлине + RA Best New Music' },
+        { cls: 'dsp', num: '04 · МЕЙНСТРИМ', title: 'Фестивали и крупные DSP', desc: 'Coachella, Boiler Room и аукцион западных лейблов' }
+      ]
     },
     latam: {
       badge: 'Коллективы и UGC-звук · +81% YoY',
@@ -1550,7 +2230,14 @@ footer {
       ],
       sources: 'SoundCloud региональные теги, TikTok Sound Scraper (LATAM), YouTube Shorts / архивные каналы, Bandcamp.',
       scenes: 'Mexican reggaeton / #chugg, baile funk, guaracha, колумбийский дарк-клаб, Latin trap, alt-indie.',
-      curators: 'Основатели городских арт-коллективов (CDMX, SP, Богота), клубные микро-лейблы, YouTube-архиваторы и продюсеры.'
+      curators: 'Основатели городских арт-коллективов (CDMX, SP, Богота), клубные микро-лейблы, YouTube-архиваторы и продюсеры.',
+      cascadeHead: 'Маршрут сигнала · LATAM (от арт-коллективов к кросс-рынку США и ЕС)',
+      cascade: [
+        { cls: 'hot', num: '01 · ЗАРОЖДЕНИЕ', title: 'Городские коллективы', desc: 'Локальные вечеринки и компиляции (Мехико, Сан-Паулу, Богота)' },
+        { cls: 'hot', num: '02 · КУРАТОРЫ', title: 'YouTube-архиваторы', desc: 'Неофициальные заливки миксов и клубные саб-лейблы (Kaputt.wav)' },
+        { cls: '', num: '03 · УСКОРЕНИЕ', title: 'TikTok + SoundCloud #chugg', desc: 'Взрыв 10-секундных хуков среди Gen Z и переток в США' },
+        { cls: 'dsp', num: '04 · МЕЙНСТРИМ', title: 'Глобальные чарты Latin', desc: 'Попадание в редакционные плейлисты Spotify и гастроли в ЕС' }
+      ]
     },
     asia: {
       badge: 'Локальные клубные сплавы · YouTube + SoundCloud',
@@ -1562,7 +2249,14 @@ footer {
       ],
       sources: 'SoundCloud (#vinahouse, SEA breakbeat), YouTube Shorts и миксы, Bandcamp, TikTok, локальные Discord/IG-комьюнити.',
       scenes: 'Vinahouse, SEA breakbeat, K-indie / K-hip-hop андеграунд, японский shoegaze / электроника, индонезийский funkot.',
-      curators: 'Авторы YouTube-миксов, организаторы локальных rave/DIY-вечеринок, нишевые продюсеры-кураторы.'
+      curators: 'Авторы YouTube-миксов, организаторы локальных rave/DIY-вечеринок, нишевые продюсеры-кураторы.',
+      cascadeHead: 'Маршрут сигнала · Азия (от Discord/Bandcamp к глобальным рейвам)',
+      cascade: [
+        { cls: 'hot', num: '01 · ЗАРОЖДЕНИЕ', title: 'Discord и DIY нет-лейблы', desc: 'Сверхбыстрые мэшапы, компиляции на 40+ продюсеров на Bandcamp' },
+        { cls: 'hot', num: '02 · КУРАТОРЫ', title: 'YouTube-миксы и шоукейсы', desc: 'Локальные кураторы собирают солдаут-ночи (WOMB, Сеул, Ханой)' },
+        { cls: '', num: '03 · УСКОРЕНИЕ', title: 'Кросс-коллабы с UK/US', desc: 'Общие теги на SoundCloud (#vinahouse, dariacore) и западные медиа' },
+        { cls: 'dsp', num: '04 · МЕЙНСТРИМ', title: 'Pitchfork и глобальные DSP', desc: 'Международные туры и внимание крупных дистрибьюторов' }
+      ]
     }
   };
 
@@ -1574,6 +2268,8 @@ footer {
   const regScenes = document.getElementById('regScenes');
   const regCurators = document.getElementById('regCurators');
   const regPanel = document.getElementById('regionPanel');
+  const regCascadeHead = document.getElementById('regCascadeHead');
+  const regCascade = document.getElementById('regCascade');
 
   regBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -1594,6 +2290,17 @@ footer {
       regSources.textContent = d.sources;
       regScenes.textContent = d.scenes;
       regCurators.textContent = d.curators;
+      if (regCascadeHead && d.cascadeHead) regCascadeHead.textContent = d.cascadeHead;
+      if (regCascade && d.cascade) {
+        regCascade.innerHTML = d.cascade.map(function (s) {
+          return '<div class="cascade-step ' + s.cls + '">' +
+            '<div class="cascade-num">' + s.num + '</div>' +
+            '<div class="cascade-title">' + s.title + '</div>' +
+            '<div class="cascade-desc">' + s.desc + '</div>' +
+          '</div>';
+        }).join('');
+        applyTypography(regCascade);
+      }
       applyTypography(regPanel);
     });
   });
