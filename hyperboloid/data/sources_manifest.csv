@@ -1,0 +1,13 @@
+source_name,source_type,region,url,access_cost,status,records_collected
+Hooversound Recordings,Bandcamp Micro-Label,UK / EU,https://hooversoundrecordings.bandcamp.com/music,$0 (open web),OK (200),6
+Defrostatica,Bandcamp Micro-Label,UK / EU,https://defrostatica.bandcamp.com/music,$0 (open web),OK (200),4
+Planet Mu,Bandcamp Micro-Label,UK / EU,https://planetmu.bandcamp.com/music,$0 (open web),OK (200),0
+Hakuna Kulala,Bandcamp Micro-Label,Africa,https://hakunakulala.bandcamp.com/music,$0 (open web),OK (200),6
+Nyege Nyege Tapes,Bandcamp Micro-Label,Africa,https://nyegenyegetapes.bandcamp.com/music,$0 (open web),OK (200),6
+Weirdrum Records,Bandcamp Micro-Label,RU / CIS,https://weirdrumrecords.bandcamp.com/music,$0 (open web),OK (200),3
+Samotek,Bandcamp Micro-Label,RU / CIS,https://samotek.bandcamp.com/music,$0 (open web),OK (200),3
+2 STEP MAFIA BRASIL,Bandcamp Micro-Label,LATAM,https://2stepmafiabrasil.bandcamp.com/music,$0 (open web),OK (200),4
+Kaputt.wav,Bandcamp Micro-Label,LATAM,https://kaputtwav.bandcamp.com/music,$0 (open web),OK (200),5
+Lost Frog Productions,Bandcamp Micro-Label,Asia,https://lostfrog.bandcamp.com/music,$0 (open web),OK (200),5
+NTS Radio API v2,Underground Radio API,UK / Global,https://www.nts.live/api/v2/search/episodes,$0 (public JSON API),OK (200),0
+Личная Звукозапись (@lichnaya_zvukozapis),Telegram Public Channel,RU / CIS,https://t.me/s/lichnaya_zvukozapis,$0 (open web),OK (200),6
