@@ -315,6 +315,7 @@ h3 {
 }
 .svg-wrap { width: 100%; overflow: hidden; }
 .svg-wrap svg { display: block; width: 100%; height: auto; }
+.svg-mobile { display: none !important; }
 
 /* Responsive Infographics System (Horizontal on Desktop -> Vertical on Mobile) */
 .infog-grid-2 {
@@ -1360,6 +1361,10 @@ footer {
     gap: 8px;
   }
 }
+@media (max-width: 768px) {
+  .svg-desktop { display: none !important; }
+  .svg-mobile { display: block !important; }
+}
 @media (max-width: 680px) {
   .wrap { padding: 0 18px; }
   section { padding: 56px 0; }
@@ -1723,58 +1728,103 @@ footer {
           <div class="diagram-title">Обратный граф ранних касаний (Reverse Early-Spotter Graph)</div>
           <div class="diagram-sub">От выстреливших артистов назад к кураторам и микро-лейблам</div>
         </div>
-        <div class="rev-flow" role="region" aria-label="Схема обратного графа поиска людей-лейблов">
-          <div class="rev-col">
-            <div class="rev-col-head">01 · Выстрелившие (12–24 мес.)</div>
-            <div class="rev-card">
-              <div class="rev-card-title">Артист A (1M+ стримов)</div>
-              <div class="rev-card-sub">откат таймлайна на Т-12 мес.</div>
-            </div>
-            <div class="rev-card">
-              <div class="rev-card-title">Артист B (Coachella / чарт)</div>
-              <div class="rev-card-sub">откат таймлайна на Т-9 мес.</div>
-            </div>
-            <div class="rev-card">
-              <div class="rev-card-title">Артист C («Искра» / лейбл)</div>
-              <div class="rev-card-sub">откат таймлайна на Т-14 мес.</div>
-            </div>
-          </div>
+        <div class="svg-wrap">
+          <!-- DESKTOP HORIZONTAL SVG -->
+          <svg class="svg-desktop" viewBox="0 0 960 265" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Схема обратного графа поиска людей-лейблов">
+            <path class="svg-flow" d="M 275 72 C 350 72, 360 66, 435 66" stroke="#34e5a2" stroke-width="1.8" stroke-opacity="0.8"/>
+            <path class="svg-flow" d="M 275 72 C 350 72, 360 132, 435 132" stroke="#34e5a2" stroke-width="1.5" stroke-opacity="0.45"/>
+            <path class="svg-flow" d="M 275 132 C 350 132, 360 132, 435 132" stroke="#34e5a2" stroke-width="1.8" stroke-opacity="0.8"/>
+            <path class="svg-flow" d="M 275 132 C 350 132, 360 198, 435 198" stroke="#34e5a2" stroke-width="1.5" stroke-opacity="0.45"/>
+            <path class="svg-flow" d="M 275 198 C 350 198, 360 198, 435 198" stroke="#34e5a2" stroke-width="1.8" stroke-opacity="0.8"/>
 
-          <div class="rev-arrow" aria-hidden="true">
-            <span class="arr-h">→</span>
-            <span class="arr-v">↓</span>
-          </div>
+            <path class="svg-flow-hot" d="M 655 66 C 705 66, 710 132, 745 132" stroke="#ff4d2e" stroke-width="2"/>
+            <path class="svg-flow-hot" d="M 655 132 L 745 132" stroke="#ff4d2e" stroke-width="2"/>
+            <path class="svg-flow-hot" d="M 655 198 C 705 198, 710 132, 745 132" stroke="#ff4d2e" stroke-width="2"/>
 
-          <div class="rev-col">
-            <div class="rev-col-head mint">02 · Ранние касания (кто первый?)</div>
-            <div class="rev-card mint">
-              <div class="rev-card-title">SC Liked By + Bandcamp</div>
-              <div class="rev-card-sub">первые покупки и репосты</div>
-            </div>
-            <div class="rev-card mint">
-              <div class="rev-card-title">TG / Audiomack / Фиты</div>
-              <div class="rev-card-sub">локальные кураторы и миксы</div>
-            </div>
-            <div class="rev-card mint">
-              <div class="rev-card-title">Лайн-апы RA и радио</div>
-              <div class="rev-card-sub">NTS / Rinse / клубные букеры</div>
-            </div>
-          </div>
+            <text x="28" y="26" fill="#767682" font-family="JetBrains Mono, monospace" font-size="11">01 · ВЫСТРЕЛИВШИЕ (12–24 МЕС.)</text>
+            <rect x="28" y="46" width="247" height="48" rx="4" fill="#121217" stroke="rgba(255,255,255,0.2)"/>
+            <text x="44" y="67" fill="#f3f3ef" font-family="Onest, sans-serif" font-size="13.5" font-weight="600">Артист A (1M+ стримов)</text>
+            <text x="44" y="83" fill="#767682" font-family="JetBrains Mono, monospace" font-size="10.5">откат таймлайна на Т-12 мес.</text>
 
-          <div class="rev-arrow hot" aria-hidden="true">
-            <span class="arr-h">→</span>
-            <span class="arr-v">↓</span>
-          </div>
+            <rect x="28" y="108" width="247" height="48" rx="4" fill="#121217" stroke="rgba(255,255,255,0.2)"/>
+            <text x="44" y="129" fill="#f3f3ef" font-family="Onest, sans-serif" font-size="13.5" font-weight="600">Артист B (Coachella / чарт)</text>
+            <text x="44" y="145" fill="#767682" font-family="JetBrains Mono, monospace" font-size="10.5">откат таймлайна на Т-9 мес.</text>
 
-          <div class="rev-col">
-            <div class="rev-col-head accent">03 · Пайплайн фонда</div>
-            <div class="rev-result">
-              <div class="rev-result-tag">EARLY-SPOTTER</div>
-              <div class="rev-result-title">«Человек-лейбл»</div>
-              <div class="rev-result-desc">Доказанный Hit Rate и прямой доступ к зарождающейся сцене.</div>
-              <div class="rev-result-status">готов под капитал →</div>
-            </div>
-          </div>
+            <rect x="28" y="170" width="247" height="48" rx="4" fill="#121217" stroke="rgba(255,255,255,0.2)"/>
+            <text x="44" y="191" fill="#f3f3ef" font-family="Onest, sans-serif" font-size="13.5" font-weight="600">Артист C («Искра» / лейбл)</text>
+            <text x="44" y="207" fill="#767682" font-family="JetBrains Mono, monospace" font-size="10.5">откат таймлайна на Т-14 мес.</text>
+
+            <text x="435" y="26" fill="#34e5a2" font-family="JetBrains Mono, monospace" font-size="11">02 · РАННИЕ КАСАНИЯ (КТО ПЕРВЫЙ?)</text>
+            <rect x="435" y="42" width="220" height="48" rx="4" fill="rgba(52,229,162,0.06)" stroke="rgba(52,229,162,0.45)"/>
+            <text x="451" y="63" fill="#f3f3ef" font-family="Golos Text, sans-serif" font-size="13" font-weight="600">SC Liked By + Bandcamp</text>
+            <text x="451" y="79" fill="#34e5a2" font-family="JetBrains Mono, monospace" font-size="10.5">первые покупки и репосты</text>
+
+            <rect x="435" y="108" width="220" height="48" rx="4" fill="rgba(52,229,162,0.06)" stroke="rgba(52,229,162,0.45)"/>
+            <text x="451" y="129" fill="#f3f3ef" font-family="Golos Text, sans-serif" font-size="13" font-weight="600">TG / Audiomack / Фиты</text>
+            <text x="451" y="145" fill="#34e5a2" font-family="JetBrains Mono, monospace" font-size="10.5">локальные кураторы и миксы</text>
+
+            <rect x="435" y="174" width="220" height="48" rx="4" fill="rgba(52,229,162,0.06)" stroke="rgba(52,229,162,0.45)"/>
+            <text x="451" y="195" fill="#f3f3ef" font-family="Golos Text, sans-serif" font-size="13" font-weight="600">Лайн-апы RA и радио</text>
+            <text x="451" y="211" fill="#34e5a2" font-family="JetBrains Mono, monospace" font-size="10.5">NTS / Rinse / клубные букеры</text>
+
+            <text x="745" y="26" fill="#ff4d2e" font-family="JetBrains Mono, monospace" font-size="11">03 · ПАЙПЛАЙН ФОНДА</text>
+            <rect x="745" y="64" width="190" height="136" rx="4" fill="rgba(255,77,46,0.09)" stroke="#ff4d2e" stroke-width="1.6"/>
+            <text x="763" y="96" fill="#ff4d2e" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">EARLY-SPOTTER</text>
+            <text x="763" y="122" fill="#f3f3ef" font-family="Onest, sans-serif" font-size="17" font-weight="600">«Человек-лейбл»</text>
+            <text x="763" y="146" fill="#b5b5bf" font-family="Golos Text, sans-serif" font-size="12.5">Доказанный Hit Rate</text>
+            <text x="763" y="164" fill="#b5b5bf" font-family="Golos Text, sans-serif" font-size="12.5">и доступ к сцене —</text>
+            <text x="763" y="182" fill="#34e5a2" font-family="JetBrains Mono, monospace" font-size="11.5">готов под капитал</text>
+          </svg>
+
+          <!-- MOBILE VERTICAL SVG (SAME ANIMATED FLOWS, LARGE READABLE TYPE) -->
+          <svg class="svg-mobile" viewBox="0 0 360 660" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Вертикальная схема обратного графа поиска людей-лейблов">
+            <!-- Animated green flows: 01 -> 02 along right bus -->
+            <path class="svg-flow" d="M 284 62 C 344 62, 344 292, 284 292" stroke="#34e5a2" stroke-width="1.8" stroke-opacity="0.85"/>
+            <path class="svg-flow" d="M 284 122 C 330 122, 330 352, 284 352" stroke="#34e5a2" stroke-width="1.8" stroke-opacity="0.75"/>
+            <path class="svg-flow" d="M 284 182 C 316 182, 316 412, 284 412" stroke="#34e5a2" stroke-width="1.8" stroke-opacity="0.85"/>
+
+            <!-- Animated hot orange flows: 02 -> 03 -->
+            <path class="svg-flow-hot" d="M 284 292 C 348 292, 348 548, 300 548" stroke="#ff4d2e" stroke-width="2" stroke-opacity="0.9"/>
+            <path class="svg-flow-hot" d="M 284 352 C 334 352, 334 562, 300 562" stroke="#ff4d2e" stroke-width="2" stroke-opacity="0.8"/>
+            <path class="svg-flow-hot" d="M 284 412 C 320 412, 320 576, 300 576" stroke="#ff4d2e" stroke-width="2" stroke-opacity="0.9"/>
+
+            <!-- 01: BREAKOUT ARTISTS -->
+            <text x="8" y="22" fill="#767682" font-family="JetBrains Mono, monospace" font-size="11.5">01 · ВЫСТРЕЛИВШИЕ (12–24 МЕС.)</text>
+            <rect x="8" y="36" width="276" height="52" rx="5" fill="#121217" stroke="rgba(255,255,255,0.22)"/>
+            <text x="22" y="59" fill="#f3f3ef" font-family="Onest, sans-serif" font-size="14" font-weight="600">Артист A (1M+ стримов)</text>
+            <text x="22" y="76" fill="#767682" font-family="JetBrains Mono, monospace" font-size="11">откат таймлайна на Т-12 мес.</text>
+
+            <rect x="8" y="96" width="276" height="52" rx="5" fill="#121217" stroke="rgba(255,255,255,0.22)"/>
+            <text x="22" y="119" fill="#f3f3ef" font-family="Onest, sans-serif" font-size="14" font-weight="600">Артист B (Coachella / чарт)</text>
+            <text x="22" y="136" fill="#767682" font-family="JetBrains Mono, monospace" font-size="11">откат таймлайна на Т-9 мес.</text>
+
+            <rect x="8" y="156" width="276" height="52" rx="5" fill="#121217" stroke="rgba(255,255,255,0.22)"/>
+            <text x="22" y="179" fill="#f3f3ef" font-family="Onest, sans-serif" font-size="14" font-weight="600">Артист C («Искра» / лейбл)</text>
+            <text x="22" y="196" fill="#767682" font-family="JetBrains Mono, monospace" font-size="11">откат таймлайна на Т-14 мес.</text>
+
+            <!-- 02: EARLY TOUCHPOINTS -->
+            <text x="8" y="252" fill="#34e5a2" font-family="JetBrains Mono, monospace" font-size="11.5">02 · РАННИЕ КАСАНИЯ (КТО ПЕРВЫЙ?)</text>
+            <rect x="8" y="266" width="276" height="52" rx="5" fill="rgba(52,229,162,0.06)" stroke="rgba(52,229,162,0.48)"/>
+            <text x="22" y="289" fill="#f3f3ef" font-family="Golos Text, sans-serif" font-size="14" font-weight="600">SC Liked By + Bandcamp</text>
+            <text x="22" y="306" fill="#34e5a2" font-family="JetBrains Mono, monospace" font-size="11">первые покупки и репосты</text>
+
+            <rect x="8" y="326" width="276" height="52" rx="5" fill="rgba(52,229,162,0.06)" stroke="rgba(52,229,162,0.48)"/>
+            <text x="22" y="349" fill="#f3f3ef" font-family="Golos Text, sans-serif" font-size="14" font-weight="600">TG / Audiomack / Фиты</text>
+            <text x="22" y="366" fill="#34e5a2" font-family="JetBrains Mono, monospace" font-size="11">локальные кураторы и миксы</text>
+
+            <rect x="8" y="386" width="276" height="52" rx="5" fill="rgba(52,229,162,0.06)" stroke="rgba(52,229,162,0.48)"/>
+            <text x="22" y="409" fill="#f3f3ef" font-family="Golos Text, sans-serif" font-size="14" font-weight="600">Лайн-апы RA и радио</text>
+            <text x="22" y="426" fill="#34e5a2" font-family="JetBrains Mono, monospace" font-size="11">NTS / Rinse / клубные букеры</text>
+
+            <!-- 03: LABEL-PERSON OUTPUT -->
+            <text x="8" y="486" fill="#ff4d2e" font-family="JetBrains Mono, monospace" font-size="11.5">03 · ПАЙПЛАЙН ФОНДА</text>
+            <rect x="8" y="502" width="292" height="142" rx="6" fill="rgba(255,77,46,0.09)" stroke="#ff4d2e" stroke-width="1.6"/>
+            <text x="24" y="532" fill="#ff4d2e" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="500">EARLY-SPOTTER</text>
+            <text x="24" y="560" fill="#f3f3ef" font-family="Onest, sans-serif" font-size="19" font-weight="600">«Человек-лейбл»</text>
+            <text x="24" y="586" fill="#b5b5bf" font-family="Golos Text, sans-serif" font-size="13.5">Доказанный Hit Rate и прямой</text>
+            <text x="24" y="605" fill="#b5b5bf" font-family="Golos Text, sans-serif" font-size="13.5">доступ к зарождающейся сцене</text>
+            <text x="24" y="628" fill="#34e5a2" font-family="JetBrains Mono, monospace" font-size="12">готов под капитал →</text>
+          </svg>
         </div>
       </div>
 
