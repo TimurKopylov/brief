@@ -88,8 +88,8 @@ a:focus-visible, button:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  min-height: 60px;
-  padding: 10px 0;
+  min-height: 54px;
+  padding: 8px 0;
 }
 .brand {
   display: inline-flex;
@@ -162,10 +162,10 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(36px, 5.6vw, 66px);
-  line-height: 1.03;
-  max-width: 17ch;
-  margin-bottom: 22px;
+  font-size: clamp(32px, 4.4vw, 54px);
+  line-height: 1.05;
+  max-width: 19ch;
+  margin-bottom: 14px;
 }
 h2 {
   font-size: clamp(27px, 3.6vw, 42px);
@@ -189,14 +189,14 @@ h3 {
 
 /* Hero */
 .hero {
-  padding: 72px 0 76px;
+  padding: 36px 0 56px;
   background: radial-gradient(760px 380px at 8% 0%, rgba(255, 77, 46, 0.08), transparent 68%);
 }
 .hero-meta {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 14px;
-  margin-bottom: 28px;
+  margin-bottom: 16px;
   font-size: 13px;
   color: var(--ink-muted);
 }
@@ -204,8 +204,8 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 18px 26px;
-  margin-top: 32px;
+  gap: 16px 24px;
+  margin-top: 22px;
 }
 .btn-primary {
   display: inline-flex;
@@ -245,15 +245,15 @@ h3 {
 .stat-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-  margin-top: 52px;
-  padding-top: 28px;
+  gap: 24px;
+  margin-top: 30px;
+  padding-top: 20px;
   border-top: 1px solid var(--rule);
 }
 .stat-cell { min-width: 0; }
 .stat-num {
   font-family: var(--display);
-  font-size: clamp(28px, 3vw, 36px);
+  font-size: clamp(24px, 2.5vw, 32px);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.05;
@@ -262,16 +262,16 @@ h3 {
 .stat-num.accent { color: var(--accent); }
 .stat-num.mint { color: var(--mint); }
 .stat-desc {
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 13.5px;
+  line-height: 1.5;
   color: var(--ink-soft);
-  margin-top: 8px;
-  max-width: 34ch;
+  margin-top: 6px;
+  max-width: 36ch;
 }
 
 /* Open Diagram Block (hairline framed, no rounded box) */
 .diagram-block {
-  margin-top: 52px;
+  margin-top: 56px;
   padding: 26px 0 10px;
   border-top: 1px solid var(--rule);
 }
@@ -1614,10 +1614,10 @@ footer {
             id: 'ha1',
             title: 'Samotek',
             region: 'Москва · РФ / 160 BPM Footwork',
-            url: 'https://www.defrostatica.com/desa032/',
-            urlLabel: 'Defrostatica ↗',
-            meta: 'Релиз Way Back 4 U (фев 2026, мастеринг A.Fruit) + Eureka (сент 2026)',
-            why: 'Московский продюсер на стыке hybrid-footwork, 160 BPM jungle и halftime: выпустился на немецком Defrostatica с лондонской вокалисткой Utelka, собрал фидбэк SWU Radio Bristol и Tailor Jae.'
+            url: 'https://samotek.bandcamp.com/album/side-quest-ep',
+            urlLabel: 'Bandcamp ↗',
+            meta: 'Side Quest EP (авг 2025) + Way Back 4 U (Defrostatica, фев 2026)',
+            why: 'Московский продюсер на стыке hybrid-footwork, 160 BPM jungle и halftime: выпустил Side Quest EP и коллаб с лондонской вокалисткой Utelka на немецком Defrostatica (мастеринг A.Fruit).'
           },
           {
             id: 'ha2',
@@ -1641,22 +1641,22 @@ footer {
       }
     },
     global: {
-      hint: 'Широкий глобальный срез: 3-Step, Mexican reggaeton, #schranz, кассетный DIY, найробийский хип-хоп',
+      hint: 'Широкий глобальный срез: 3-Step, Mexican reggaeton, #schranz, кассетный DIY, восточноафриканский клуб',
       data: {
         curators: [
           {
             id: 'c1',
-            title: 'Forever Clique',
-            region: 'Найроби, Кения · Африка',
-            url: 'https://foreverclique.bandcamp.com',
+            title: 'Hakuna Kulala',
+            region: 'Кампала · Восточная Африка',
+            url: 'https://hakunakulala.bandcamp.com',
             urlLabel: 'Bandcamp ↗',
-            meta: 'Микро-лейбл и коллектив · Bandcamp-дропы окт 2025 и июль 2026',
-            why: 'Независимый коллектив из Найроби (Sora Foreverr и Slumberlandd) на стыке андеграундного хип-хопа и альтернативы, с регулярными свежими релизами вне мейнстримных дистрибьюторов.'
+            meta: 'Независимый клубный импринт · Каталог на Bandcamp (Уганда / Кения / Танзания)',
+            why: 'Экспериментальный клубный саб-лейбл из Восточной Африки (сестринский проект Nyege Nyege): открывает локальных продюсеров сингли, gqom и афро-клуба до выхода на западные площадки.'
           },
           {
             id: 'c2',
             title: 'Личная Звукозапись',
-            region: 'Москва · РФ / СНГ',
+            region: 'Россия (Лебяжье) · РФ / СНГ',
             url: 'https://t.me/s/lichnaya_zvukozapis',
             urlLabel: 'Telegram ↗',
             meta: 'DIY кассетный микро-лейбл (осн. 2025) · Telegram + Bandcamp + KURS Radio',
@@ -1668,7 +1668,7 @@ footer {
             region: 'Богота, Колумбия · LATAM',
             url: 'https://kaputtwav.bandcamp.com',
             urlLabel: 'Bandcamp ↗',
-            meta: 'Клубный микро-лейбл · офлайн-клуб Club Kaputt + Bandcamp',
+            meta: 'Клубный микро-лейбл · свежий релиз дек 2026 + офлайн-клуб Club Kaputt',
             why: 'Андеграундный электронный лейбл, выросший из культового боготского Club Kaputt и связавший локальную сцену с международным клубным рынком.'
           }
         ],
@@ -1677,7 +1677,7 @@ footer {
             id: 's1',
             title: '3-Step (ЮАР)',
             region: 'Йоханнесбург · Африка → мир',
-            url: 'https://ra.co/features/4395',
+            url: 'https://ra.co/features/4322',
             urlLabel: 'RA Feature ↗',
             meta: 'Микро-сцена · Resident Advisor + локальные DJ-сеты (Лондон, Париж, NYC)',
             why: 'Синкопированная мутация южноафриканского хауса (пионер Thakzin): трёхдольная бочка, саб-бас amapiano, Afro-tech и broken beat быстро перетекают из клубов ЮАР на глобальные танцполы.'
@@ -1686,7 +1686,7 @@ footer {
             id: 's2',
             title: 'Mexican Reggaeton / #chugg',
             region: 'Мехико · LATAM → США',
-            url: 'https://soundcloud.com/music-intelligence-report/scenes-to-watch',
+            url: 'https://soundcloud.com/company/music-intelligence-report-2026---scenes-to-watch/',
             urlLabel: 'SoundCloud Report ↗',
             meta: 'Ускорение: +81% YoY · SoundCloud + коллектив La Obsesión Factory',
             why: 'Gen Z мексиканский андеграунд (Doony Graff, EZYA, Alanis Yuki), скрестивший перрео с US plugg: 78% аудитории Gen Z, прослушивания в США удвоились без крупных лейбловых бюджетов.'
@@ -1695,7 +1695,7 @@ footer {
             id: 's3',
             title: 'Hard Techno / #schranz Revival',
             region: 'Германия / ЕС · Европа',
-            url: 'https://soundcloud.com/music-intelligence-report',
+            url: 'https://soundcloud.com/company/music-intelligence-report-2026/',
             urlLabel: 'SoundCloud Report ↗',
             meta: 'Ускорение: #schranz +83% YoY · SoundCloud + клубные сеты (150+ BPM)',
             why: 'Возвращение немецкого хард-техно 90-х с перегруженной бочкой (Cloudy, Fabitekk): электроника превысила треть всех загрузок на SoundCloud, а #DJset выросли на +39%.'
